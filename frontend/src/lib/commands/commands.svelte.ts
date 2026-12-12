@@ -24,7 +24,7 @@ import {
     extractColors,
     saveThemeAsNew,
 } from '$lib/actions/themeActions';
-import {getOmarchyAvailable} from '$lib/stores/omarchy.svelte';
+import {getKaizianAvailable} from '$lib/stores/kaizian.svelte';
 
 export type Command = {
     id: string;
@@ -85,11 +85,11 @@ export function buildCommands(): Command[] {
         },
         {
             id: 'nav.system',
-            label: 'Go to Omarchy',
+            label: 'Go to Kaizian',
             category: 'Navigate',
-            keywords: 'themes omarchy',
+            keywords: 'themes kaizian',
             run: () => setActiveTab('system'),
-            visible: getOmarchyAvailable,
+            visible: getKaizianAvailable,
         },
         {
             id: 'nav.settings',

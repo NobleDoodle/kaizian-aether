@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"aether/internal/omarchy"
+	"aether/internal/kaizian"
 	"aether/internal/platform"
 	"aether/internal/wallpaper"
 )
@@ -184,12 +184,12 @@ func ImportColorsTomlFromURL(url string) (*Blueprint, error) {
 	return bp, nil
 }
 
-// ImportCurrentColorsToml loads the active Omarchy palette when available,
+// ImportCurrentColorsToml loads the active Kaizian palette when available,
 // falling back to Aether's standalone output.
 func ImportCurrentColorsToml() (*Blueprint, error) {
 	var nativeErr error
-	if omarchy.IsInstalled() {
-		bp, err := ImportColorsToml(omarchy.CurrentThemeColorsPath())
+	if kaizian.IsInstalled() {
+		bp, err := ImportColorsToml(kaizian.CurrentThemeColorsPath())
 		if err == nil {
 			return bp, nil
 		}
@@ -201,7 +201,7 @@ func ImportCurrentColorsToml() (*Blueprint, error) {
 		return bp, nil
 	}
 	if nativeErr != nil {
-		return nil, fmt.Errorf("load active Omarchy palette: %v; load standalone palette: %w", nativeErr, err)
+		return nil, fmt.Errorf("load active Kaizian palette: %v; load standalone palette: %w", nativeErr, err)
 	}
 	return nil, err
 }
@@ -213,7 +213,7 @@ func ImportColorsToml(filePath string) (*Blueprint, error) {
 		return nil, fmt.Errorf("read file: %w", err)
 	}
 
-	colors, bg, fg, parsedMode, extended := omarchy.ParseColorsTomlFull(string(data))
+	colors, bg, fg, parsedMode, extended := kaizian.ParseColorsTomlFull(string(data))
 
 	// Fill empty slots: use bg for dark colors (0,8), fg for light colors (7,15)
 	if bg == "" {
@@ -256,7 +256,7 @@ func ImportColorsToml(filePath string) (*Blueprint, error) {
 		Palette: PaletteData{
 			Colors:         colors[:],
 			ExtendedColors: ext,
-			NativeColors:   omarchy.ParseNativeColors(string(data)),
+			NativeColors:   kaizian.ParseNativeColors(string(data)),
 			LightMode:      parsedMode == "light",
 			Mode:           parsedMode,
 		},

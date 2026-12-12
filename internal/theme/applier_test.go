@@ -7,22 +7,22 @@ import (
 	"testing"
 )
 
-func TestIsOmarchyInstalledRequiresPublicCLI(t *testing.T) {
+func TestIsKaizianInstalledRequiresPublicCLI(t *testing.T) {
 	if runtime.GOOS != "linux" {
-		t.Skip("Omarchy is only supported on Linux")
+		t.Skip("Kaizian is only supported on Linux")
 	}
 
 	binDir := t.TempDir()
 	t.Setenv("PATH", binDir)
-	writeExecutable(t, filepath.Join(binDir, "omarchy-theme-set"))
+	writeExecutable(t, filepath.Join(binDir, "kaizian-theme-set"))
 
-	if IsOmarchyInstalled() {
-		t.Fatal("IsOmarchyInstalled() = true with only an internal command")
+	if IsKaizianInstalled() {
+		t.Fatal("IsKaizianInstalled() = true with only an internal command")
 	}
 
-	writeExecutable(t, filepath.Join(binDir, "omarchy"))
-	if !IsOmarchyInstalled() {
-		t.Fatal("IsOmarchyInstalled() = false with public CLI")
+	writeExecutable(t, filepath.Join(binDir, "kaizian"))
+	if !IsKaizianInstalled() {
+		t.Fatal("IsKaizianInstalled() = false with public CLI")
 	}
 }
 

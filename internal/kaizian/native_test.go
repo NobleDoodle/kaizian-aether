@@ -1,4 +1,4 @@
-package omarchy
+package kaizian
 
 import (
 	"os"
@@ -15,7 +15,7 @@ func TestActivateThemeUsesPublicCLIAndExplicitBackground(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("PATH", binDir)
 	t.Setenv("AETHER_COMMAND_LOG", logPath)
-	managedTheme := filepath.Join(home, ".config", "omarchy", "themes", "aether")
+	managedTheme := filepath.Join(home, ".config", "kaizian", "themes", "aether")
 	if err := os.MkdirAll(managedTheme, 0o755); err != nil {
 		t.Fatal(err)
 	}
@@ -23,9 +23,9 @@ func TestActivateThemeUsesPublicCLIAndExplicitBackground(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	writeThemeName(t, filepath.Join(home, ".local", "state", "omarchy", "current", "theme.name"), "ethereal\n")
-	script := "#!/bin/sh\nprintf '%s|%s\\n' \"$OMARCHY_THEME_SKIP_BACKGROUND\" \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	writeThemeName(t, filepath.Join(home, ".local", "state", "kaizian", "current", "theme.name"), "ethereal\n")
+	script := "#!/bin/sh\nprintf '%s|%s\\n' \"$KAIZIAN_THEME_SKIP_BACKGROUND\" \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -51,7 +51,7 @@ func TestActivateThemeUsesPublicCLIAndExplicitBackground(t *testing.T) {
 		}
 	}
 
-	previous, err := os.ReadFile(filepath.Join(home, ".config", "aether", "previous-omarchy-theme"))
+	previous, err := os.ReadFile(filepath.Join(home, ".config", "aether", "previous-kaizian-theme"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,11 +67,11 @@ func TestActivateForeignThemeDoesNotReplaceRevertTarget(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("PATH", binDir)
 
-	writeThemeName(t, filepath.Join(home, ".local", "state", "omarchy", "current", "theme.name"), "ethereal\n")
-	if err := os.MkdirAll(filepath.Join(home, ".config", "omarchy", "themes", "foreign"), 0o755); err != nil {
+	writeThemeName(t, filepath.Join(home, ".local", "state", "kaizian", "current", "theme.name"), "ethereal\n")
+	if err := os.MkdirAll(filepath.Join(home, ".config", "kaizian", "themes", "foreign"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte("#!/bin/sh\n"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -92,10 +92,10 @@ func TestRevertThemeDoesNothingAfterExternalThemeChange(t *testing.T) {
 	t.Setenv("PATH", binDir)
 	t.Setenv("AETHER_COMMAND_LOG", logPath)
 
-	writeThemeName(t, filepath.Join(home, ".local", "state", "omarchy", "current", "theme.name"), "foreign\n")
+	writeThemeName(t, filepath.Join(home, ".local", "state", "kaizian", "current", "theme.name"), "foreign\n")
 	writeThemeName(t, previousThemeFile(), "ethereal\n")
 	script := "#!/bin/sh\nprintf '%s\n' \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -103,7 +103,7 @@ func TestRevertThemeDoesNothingAfterExternalThemeChange(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := os.Stat(logPath); !os.IsNotExist(err) {
-		t.Fatalf("RevertTheme() invoked Omarchy after external change: %v", err)
+		t.Fatalf("RevertTheme() invoked Kaizian after external change: %v", err)
 	}
 }
 
@@ -116,16 +116,16 @@ func TestRevertThemeFallsBackForLegacyManagedTheme(t *testing.T) {
 	t.Setenv("PATH", binDir)
 	t.Setenv("AETHER_COMMAND_LOG", logPath)
 
-	managedTheme := filepath.Join(home, ".config", "omarchy", "themes", "aether")
+	managedTheme := filepath.Join(home, ".config", "kaizian", "themes", "aether")
 	if err := os.MkdirAll(managedTheme, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := MarkManagedTheme(managedTheme); err != nil {
 		t.Fatal(err)
 	}
-	writeThemeName(t, filepath.Join(home, ".local", "state", "omarchy", "current", "theme.name"), "aether\n")
+	writeThemeName(t, filepath.Join(home, ".local", "state", "kaizian", "current", "theme.name"), "aether\n")
 	script := "#!/bin/sh\nprintf '%s\n' \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -148,7 +148,7 @@ func TestActivateThemeReturnsCommandOutput(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("PATH", binDir)
 	script := "#!/bin/sh\necho 'theme transaction failed' >&2\nexit 7\n"
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -167,14 +167,14 @@ func TestActivateThemeDoesNotChangeThemeWhenBackgroundFails(t *testing.T) {
 	t.Setenv("PATH", binDir)
 	t.Setenv("AETHER_COMMAND_LOG", logPath)
 
-	managedTheme := filepath.Join(home, ".config", "omarchy", "themes", "aether")
+	managedTheme := filepath.Join(home, ".config", "kaizian", "themes", "aether")
 	if err := os.MkdirAll(managedTheme, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := MarkManagedTheme(managedTheme); err != nil {
 		t.Fatal(err)
 	}
-	writeThemeName(t, filepath.Join(home, ".local", "state", "omarchy", "current", "theme.name"), "ethereal\n")
+	writeThemeName(t, filepath.Join(home, ".local", "state", "kaizian", "current", "theme.name"), "ethereal\n")
 	script := `#!/bin/sh
 printf '%s\n' "$*" >> "$AETHER_COMMAND_LOG"
 if [ "$1 $2 $3" = "theme bg set" ]; then
@@ -182,7 +182,7 @@ if [ "$1 $2 $3" = "theme bg set" ]; then
     exit 7
 fi
 `
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -210,14 +210,14 @@ func TestActivateThemeRestoresBackgroundWhenThemeSetFails(t *testing.T) {
 	t.Setenv("PATH", binDir)
 	t.Setenv("AETHER_COMMAND_LOG", logPath)
 
-	managedTheme := filepath.Join(home, ".config", "omarchy", "themes", "aether")
+	managedTheme := filepath.Join(home, ".config", "kaizian", "themes", "aether")
 	if err := os.MkdirAll(managedTheme, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := MarkManagedTheme(managedTheme); err != nil {
 		t.Fatal(err)
 	}
-	stateDir := filepath.Join(home, ".local", "state", "omarchy", "current")
+	stateDir := filepath.Join(home, ".local", "state", "kaizian", "current")
 	writeThemeName(t, filepath.Join(stateDir, "theme.name"), "aether\n")
 	oldBackground := filepath.Join(home, "old.png")
 	if err := os.WriteFile(oldBackground, []byte("old"), 0o644); err != nil {
@@ -233,7 +233,7 @@ if [ "$1 $2" = "theme set" ]; then
     exit 7
 fi
 `
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -262,7 +262,7 @@ func TestActivateThemeWithInstallDoesNotActivateOnInstallFailure(t *testing.T) {
 	t.Setenv("PATH", binDir)
 	t.Setenv("AETHER_COMMAND_LOG", logPath)
 	script := "#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	writeThemeName(t, filepath.Join(CurrentStateDir(), "theme.name"), "foreign\n")
@@ -307,7 +307,7 @@ if [ "$4" = "$AETHER_OLD_BACKGROUND" ]; then
     exit 8
 fi
 `
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	err := ActivateTheme("aether", filepath.Join(home, "new.png"))
@@ -330,7 +330,7 @@ func TestActivateThemeDoesNotInstallWhenSnapshotFails(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("XDG_DATA_HOME", filepath.Join(home, "blocked"))
 	t.Setenv("PATH", binDir)
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte("#!/bin/sh\nexit 9\n"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte("#!/bin/sh\nexit 9\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	writeThemeName(t, filepath.Join(CurrentStateDir(), "theme.name"), "foreign\n")
@@ -370,7 +370,7 @@ func TestActivateThemeCleansUnusedSnapshots(t *testing.T) {
 			t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 			t.Setenv("XDG_DATA_HOME", filepath.Join(home, "data"))
 			t.Setenv("PATH", binDir)
-			if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte("#!/bin/sh\n"), 0o755); err != nil {
+			if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte("#!/bin/sh\n"), 0o755); err != nil {
 				t.Fatal(err)
 			}
 			oldBackground := filepath.Join(CurrentStateDir(), "theme", "backgrounds", "old.png")
@@ -426,7 +426,7 @@ if [ "$1 $2 $3" = "theme bg set" ]; then
     /bin/ln -sfn "$4" "$AETHER_BACKGROUND_LINK" || exit 9
 fi
 `
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	err := ActivateTheme("aether", "")
@@ -445,7 +445,7 @@ fi
 	}
 
 	// A later transaction must clean only its own snapshot, not the retained
-	// recovery file that can still be referenced by Omarchy or another consumer.
+	// recovery file that can still be referenced by Kaizian or another consumer.
 	t.Setenv("AETHER_FAIL_ACTIVATION", "0")
 	if err := ActivateTheme("aether", oldBackground); err != nil {
 		t.Fatal(err)

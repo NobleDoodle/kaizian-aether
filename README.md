@@ -8,9 +8,11 @@ https://github.com/user-attachments/assets/58bb3de6-d425-4f8e-a01c-79da7a26a9f0
 
 # Aether
 
-A visual theming application for [Omarchy](https://omarchy.org). Extract colors from wallpapers and apply cohesive themes across your entire desktop.
+A visual theming application for [Kaizian](https://github.com/NobleDoodle/kaizian). Extract colors from wallpapers and apply cohesive themes across your entire desktop.
 
-> **Not using Omarchy?** Aether works standalone on any Linux desktop. See the [Standalone Guide](docs/standalone.md) for setup.
+Kaizian's fork of [Aether](https://github.com/omacom/aether) by Bjarne Øverli (MIT): it themes Kaizian (its theme folders, `kaizian-theme-set`, `kaizian-shell`) and updates with Kaizian's packages. [Kaizian](https://github.com/NobleDoodle/kaizian) builds it from source as the `kaizian-aether` package.
+
+> **Not using Kaizian?** Aether works standalone on any Linux desktop. See the [Standalone Guide](docs/standalone.md) for setup.
 
 ## Features
 
@@ -57,7 +59,7 @@ yay -S aether
 
 ### Install (Debian / Ubuntu)
 
-Download the `.deb` from the [latest release](https://github.com/omacom/aether/releases/latest):
+Download the `.deb` from the [latest release](https://github.com/NobleDoodle/kaizian-aether/releases/latest):
 
 ```bash
 sudo dpkg -i aether_*.deb
@@ -73,13 +75,13 @@ sudo pacman -S go webkit2gtk
 # Debian/Ubuntu
 sudo apt install golang libgtk-3-dev libwebkit2gtk-4.1-dev
 
-git clone https://github.com/omacom/aether.git
+git clone https://github.com/NobleDoodle/kaizian-aether.git
 cd aether && make build
 ```
 
 ### Package-managed installs
 
-When pacman owns the `aether` binary, Aether does not check for releases or upgrade itself. `aether upgrade` prints the update command instead: `omarchy-update`, `yay -Syu`, `paru -Syu` or `sudo pacman -Syu`.
+When pacman owns the `aether` binary, Aether does not check for releases or upgrade itself. `aether upgrade` prints the update command instead: `kaizian-update`, `yay -Syu`, `paru -Syu` or `sudo pacman -Syu`.
 
 To set this behavior in other packages, give the update command at build time:
 
@@ -113,7 +115,7 @@ See `aether --help` for all options.
 ## Local Development
 
 ```bash
-git clone https://github.com/omacom/aether.git
+git clone https://github.com/NobleDoodle/kaizian-aether.git
 cd aether
 
 # Install frontend dependencies
@@ -152,13 +154,13 @@ From `frontend/`, run `npm ci`, `npm run check`, `npm test`, and `npm run build`
 | [File System](docs/filesystem.md) | Where Aether stores files |
 | [Remote Control](docs/remote-control.md) | IPC commands and AI integration |
 | [Protocol Handler](docs/protocol-handler.md) | Register `aether://` links |
-| [Omarchy Shell Plugins](docs/quickshell.md) | Native wallpaper and blueprint selectors |
-| [Standalone](docs/standalone.md) | Using Aether without Omarchy |
+| [Kaizian Shell Plugins](docs/quickshell.md) | Native wallpaper and blueprint selectors |
+| [Standalone](docs/standalone.md) | Using Aether without Kaizian |
 | [Troubleshooting](docs/troubleshooting.md) | Common issues |
 
 ## Complementary Projects
 
-- [omarchy-theme-hook](https://github.com/OldJobobo/thpm) - A clean solution to extend your Omarchy theme to other apps.
+- [kaizian-theme-hook](https://github.com/OldJobobo/thpm) - A clean solution to extend your Kaizian theme to other apps.
 - [waybar-themes](https://github.com/HANCORE-linux/waybar-themes) - Waybar themes by HANCORE.
 
 ## Contributing

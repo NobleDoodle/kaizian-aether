@@ -1,6 +1,6 @@
-# Standalone Usage (Non-Omarchy Systems)
+# Standalone Usage (Non-Kaizian Systems)
 
-Aether can be used on any Linux or macOS system, not just Omarchy. When running outside of Omarchy, theme files are generated but not automatically applied system-wide.
+Aether can be used on any Linux or macOS system, not just Kaizian. When running outside of Kaizian, theme files are generated but not automatically applied system-wide.
 
 On macOS, theme files are generated to `~/Library/Application Support/aether/theme/`.
 

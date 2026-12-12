@@ -26,9 +26,9 @@ func TestDetectPackageUpdateCommand(t *testing.T) {
 		commands []string
 		want     string
 	}{
-		{"no pacman", -1, []string{"omarchy-update"}, ""},
-		{"not owned by a package", 1, []string{"omarchy-update"}, ""},
-		{"omarchy", 0, []string{"omarchy-update", "yay"}, "omarchy-update"},
+		{"no pacman", -1, []string{"kaizian-update"}, ""},
+		{"not owned by a package", 1, []string{"kaizian-update"}, ""},
+		{"kaizian", 0, []string{"kaizian-update", "yay"}, "kaizian-update"},
 		{"aur helper", 0, []string{"paru", "yay"}, "yay -Syu"},
 		{"plain pacman", 0, nil, "sudo pacman -Syu"},
 	}

@@ -14,7 +14,7 @@ beforeEach(() => {
         latestVersion: '',
         releaseURL: '',
         updateAvailable: false,
-        updateCommand: 'omarchy-update',
+        updateCommand: 'kaizian-update',
     });
     vi.mocked(StartUpgrade).mockReset();
 });

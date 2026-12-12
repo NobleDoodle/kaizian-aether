@@ -1,35 +1,35 @@
-# Omarchy shell plugins
+# Kaizian shell plugins
 
-Open Aether's wallpaper and blueprint selectors inside the native Omarchy shell. The plugins use Omarchy colors, lifecycle, keyboard focus, and plugin registry while the `aether` CLI supplies palettes and themes.
+Open Aether's wallpaper and blueprint selectors inside the native Kaizian shell. The plugins use Kaizian colors, lifecycle, keyboard focus, and plugin registry while the `aether` CLI supplies palettes and themes.
 
 ## Install
 
 Package installs include a helper:
 
 ```bash
-aether-install-omarchy-plugins
+aether-install-kaizian-plugins
 ```
 
 For a source checkout:
 
 ```bash
-make install-omarchy-plugins
+make install-kaizian-plugins
 ```
 
-The installer validates both manifests, writes them to `~/.config/omarchy/plugins/`, and enables them when `omarchy-shell` is running. It refuses to replace a plugin directory that is not marked as Aether-managed.
+The installer validates both manifests, writes them to `~/.config/kaizian/plugins/`, and enables them when `kaizian-shell` is running. It refuses to replace a plugin directory that is not marked as Aether-managed.
 
 ## Open
 
 ```bash
-omarchy-shell shell toggle aether.wallpapers '{}'
-omarchy-shell shell toggle aether.blueprints '{}'
+kaizian-shell shell toggle aether.wallpapers '{}'
+kaizian-shell shell toggle aether.blueprints '{}'
 ```
 
 Example Hyprland keybinds:
 
 ```conf
-bind = SUPER, W, exec, omarchy-shell shell toggle aether.wallpapers '{}'
-bind = SUPER, B, exec, omarchy-shell shell toggle aether.blueprints '{}'
+bind = SUPER, W, exec, kaizian-shell shell toggle aether.wallpapers '{}'
+bind = SUPER, B, exec, kaizian-shell shell toggle aether.blueprints '{}'
 ```
 
 ## Wallpaper Selector
@@ -73,7 +73,7 @@ The plugin calls `aether --list-blueprints --json` and `aether --apply-blueprint
 ## Plugin Files
 
 ```text
-~/.config/omarchy/plugins/
+~/.config/kaizian/plugins/
 |-- aether.wallpapers/
 |   |-- manifest.json
 |   |-- shell.qml
@@ -84,12 +84,12 @@ The plugin calls `aether --list-blueprints --json` and `aether --apply-blueprint
     `-- Blueprints.qml
 ```
 
-Omarchy watches this directory. To force a refresh:
+Kaizian watches this directory. To force a refresh:
 
 ```bash
-omarchy-shell shell rescanPlugins
-omarchy plugin enable aether.wallpapers
-omarchy plugin enable aether.blueprints
+kaizian-shell shell rescanPlugins
+kaizian plugin enable aether.wallpapers
+kaizian plugin enable aether.blueprints
 ```
 
 ## Troubleshooting
@@ -97,9 +97,9 @@ omarchy plugin enable aether.blueprints
 Check discovery and state:
 
 ```bash
-omarchy plugin list
-omarchy plugin validate ~/.config/omarchy/plugins/aether.wallpapers
-omarchy plugin validate ~/.config/omarchy/plugins/aether.blueprints
+kaizian plugin list
+kaizian plugin validate ~/.config/kaizian/plugins/aether.wallpapers
+kaizian plugin validate ~/.config/kaizian/plugins/aether.blueprints
 ```
 
 If a selector opens but reports that an Aether command failed, verify that `aether` on `PATH` is the current build with `aether --version`.

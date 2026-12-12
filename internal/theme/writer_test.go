@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"aether/internal/omarchy"
+	"aether/internal/kaizian"
 	"aether/internal/platform"
 )
 
 //go:embed testdata/v4
-var omarchyV4TestTemplates embed.FS
+var kaizianV4TestTemplates embed.FS
 
 // TestPrepareThemeDirCopiesWallpaperVariants covers the blur pair: the
 // applied variant (WallpaperPath) and the unblurred source
@@ -111,12 +111,12 @@ func TestPrepareThemeDirPreservesUnownedGTKStylesheet(t *testing.T) {
 	}
 }
 
-func TestProcessOmarchyV4TemplatesKeepsIconsTheme(t *testing.T) {
+func TestProcessKaizianV4TemplatesKeepsIconsTheme(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	themeDir := t.TempDir()
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
-	writer.processOmarchyV4Templates(themeDir, map[string]string{
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+	writer.processKaizianV4Templates(themeDir, map[string]string{
 		"background": "#1e1e2e",
 		"magenta":    "#ff0000",
 		"mode":       "dark",
@@ -139,7 +139,7 @@ func TestProcessOmarchyV4TemplatesKeepsIconsTheme(t *testing.T) {
 	}
 }
 
-func TestProcessOmarchyV4TemplatesDefaultsToColorsOnly(t *testing.T) {
+func TestProcessKaizianV4TemplatesDefaultsToColorsOnly(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	for name, settings := range map[string]Settings{
@@ -148,8 +148,8 @@ func TestProcessOmarchyV4TemplatesDefaultsToColorsOnly(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			themeDir := t.TempDir()
-			writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
-			writer.processOmarchyV4Templates(themeDir, map[string]string{
+			writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+			writer.processKaizianV4Templates(themeDir, map[string]string{
 				"background": "#1e1e2e",
 				"foreground": "#cdd6f4",
 				"magenta":    "#cba6f7",
@@ -171,12 +171,12 @@ func TestProcessOmarchyV4TemplatesDefaultsToColorsOnly(t *testing.T) {
 	}
 }
 
-func TestProcessOmarchyV4TemplatesIncludesColorOverrideApp(t *testing.T) {
+func TestProcessKaizianV4TemplatesIncludesColorOverrideApp(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	themeDir := t.TempDir()
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
-	writer.processOmarchyV4Templates(themeDir, map[string]string{
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+	writer.processKaizianV4Templates(themeDir, map[string]string{
 		"background": "#1e1e2e",
 		"foreground": "#cdd6f4",
 		"magenta":    "#cba6f7",
@@ -194,12 +194,12 @@ func TestProcessOmarchyV4TemplatesIncludesColorOverrideApp(t *testing.T) {
 	}
 }
 
-func TestProcessOmarchyV4TemplatesAppliesOverrideInsteadOfNeovimPreset(t *testing.T) {
+func TestProcessKaizianV4TemplatesAppliesOverrideInsteadOfNeovimPreset(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	themeDir := t.TempDir()
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
-	writer.processOmarchyV4Templates(themeDir, map[string]string{
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+	writer.processKaizianV4Templates(themeDir, map[string]string{
 		"background": "#1e1e2e",
 		"foreground": "#cdd6f4",
 		"magenta":    "#cba6f7",
@@ -220,12 +220,12 @@ func TestProcessOmarchyV4TemplatesAppliesOverrideInsteadOfNeovimPreset(t *testin
 	}
 }
 
-func TestProcessOmarchyV4TemplatesWritesVSCodeThemeOverride(t *testing.T) {
+func TestProcessKaizianV4TemplatesWritesVSCodeThemeOverride(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	themeDir := t.TempDir()
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
-	writer.processOmarchyV4Templates(themeDir, map[string]string{
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+	writer.processKaizianV4Templates(themeDir, map[string]string{
 		"background": "#1e1e2e",
 		"foreground": "#cdd6f4",
 		"magenta":    "#cba6f7",
@@ -259,7 +259,7 @@ func TestProcessTemplatesRemovesDisabledTarget(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 	writer.processTemplates(nil, themeDir, Settings{IncludedApps: map[string]bool{}}, nil, nil)
 
 	if _, err := os.Stat(stale); !os.IsNotExist(err) {
@@ -267,7 +267,7 @@ func TestProcessTemplatesRemovesDisabledTarget(t *testing.T) {
 	}
 }
 
-func TestGenerateOmarchyV4OnlyRemovesLegacyFiles(t *testing.T) {
+func TestGenerateKaizianV4OnlyRemovesLegacyFiles(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 
 	themeDir := t.TempDir()
@@ -275,15 +275,15 @@ func TestGenerateOmarchyV4OnlyRemovesLegacyFiles(t *testing.T) {
 	if err := os.WriteFile(legacyFile, []byte("legacy"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := omarchy.MarkManagedTheme(themeDir); err != nil {
+	if err := kaizian.MarkManagedTheme(themeDir); err != nil {
 		t.Fatal(err)
 	}
 
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 	state := NewThemeState()
 	state.ColorRoles.Background = "#1e1e2e"
 	state.ColorRoles.Magenta = "#ff0000"
-	if err := writer.GenerateOmarchyV4Only(state, Settings{IncludedApps: map[string]bool{"icons": true}}, themeDir); err != nil {
+	if err := writer.GenerateKaizianV4Only(state, Settings{IncludedApps: map[string]bool{"icons": true}}, themeDir); err != nil {
 		t.Fatal(err)
 	}
 
@@ -297,17 +297,17 @@ func TestGenerateOmarchyV4OnlyRemovesLegacyFiles(t *testing.T) {
 	}
 }
 
-func TestGenerateOmarchyV4OnlyRefusesUnmanagedTheme(t *testing.T) {
+func TestGenerateKaizianV4OnlyRefusesUnmanagedTheme(t *testing.T) {
 	themeDir := t.TempDir()
 	userFile := filepath.Join(themeDir, "notes.txt")
 	if err := os.WriteFile(userFile, []byte("keep me"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
-	err := writer.GenerateOmarchyV4Only(NewThemeState(), Settings{}, themeDir)
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+	err := writer.GenerateKaizianV4Only(NewThemeState(), Settings{}, themeDir)
 	if err == nil || !strings.Contains(err.Error(), "unmanaged") {
-		t.Fatalf("GenerateOmarchyV4Only() error = %v, want unmanaged-theme refusal", err)
+		t.Fatalf("GenerateKaizianV4Only() error = %v, want unmanaged-theme refusal", err)
 	}
 	if data, err := os.ReadFile(userFile); err != nil || string(data) != "keep me" {
 		t.Fatalf("foreign theme content changed: data=%q err=%v", data, err)
@@ -345,7 +345,7 @@ func TestReplaceThemeDirRestoresTargetChangedDuringGeneration(t *testing.T) {
 	}
 }
 
-func TestGenerateOmarchyV4OnlyPreservesThemeWhenWallpaperCopyFails(t *testing.T) {
+func TestGenerateKaizianV4OnlyPreservesThemeWhenWallpaperCopyFails(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	themeDir := t.TempDir()
 	background := filepath.Join(themeDir, "backgrounds", "current.jpg")
@@ -355,15 +355,15 @@ func TestGenerateOmarchyV4OnlyPreservesThemeWhenWallpaperCopyFails(t *testing.T)
 	if err := os.WriteFile(background, []byte("original"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := omarchy.MarkManagedTheme(themeDir); err != nil {
+	if err := kaizian.MarkManagedTheme(themeDir); err != nil {
 		t.Fatal(err)
 	}
 
 	state := NewThemeState()
 	state.WallpaperPath = filepath.Join(t.TempDir(), "missing.jpg")
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
-	if err := writer.GenerateOmarchyV4Only(state, Settings{}, themeDir); err == nil {
-		t.Fatal("GenerateOmarchyV4Only() succeeded with a missing wallpaper")
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+	if err := writer.GenerateKaizianV4Only(state, Settings{}, themeDir); err == nil {
+		t.Fatal("GenerateKaizianV4Only() succeeded with a missing wallpaper")
 	}
 	data, err := os.ReadFile(background)
 	if err != nil || string(data) != "original" {
@@ -371,20 +371,20 @@ func TestGenerateOmarchyV4OnlyPreservesThemeWhenWallpaperCopyFails(t *testing.T)
 	}
 }
 
-func TestGenerateOmarchyV4OnlyPreservesThemeWhenTemplatesFail(t *testing.T) {
+func TestGenerateKaizianV4OnlyPreservesThemeWhenTemplatesFail(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	themeDir := t.TempDir()
 	colorsPath := filepath.Join(themeDir, "colors.toml")
 	if err := os.WriteFile(colorsPath, []byte("original"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := omarchy.MarkManagedTheme(themeDir); err != nil {
+	if err := kaizian.MarkManagedTheme(themeDir); err != nil {
 		t.Fatal(err)
 	}
 
-	writer := NewWriter(omarchyV4TestTemplates, "missing")
-	if err := writer.GenerateOmarchyV4Only(NewThemeState(), Settings{}, themeDir); err == nil {
-		t.Fatal("GenerateOmarchyV4Only() succeeded without templates")
+	writer := NewWriter(kaizianV4TestTemplates, "missing")
+	if err := writer.GenerateKaizianV4Only(NewThemeState(), Settings{}, themeDir); err == nil {
+		t.Fatal("GenerateKaizianV4Only() succeeded without templates")
 	}
 	data, err := os.ReadFile(colorsPath)
 	if err != nil || string(data) != "original" {
@@ -393,7 +393,7 @@ func TestGenerateOmarchyV4OnlyPreservesThemeWhenTemplatesFail(t *testing.T) {
 }
 
 func TestGenerateOnlyRejectsTemplateInjection(t *testing.T) {
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 	state := NewThemeState()
 	state.SetColor(1, `#ff0000"; os.execute("touch /tmp/pwned"); --`)
 
@@ -412,7 +412,7 @@ func setupWriterTestEnv(t *testing.T) string {
 		"XDG_STATE_HOME":  ".local/state",
 		"XDG_CACHE_HOME":  ".cache",
 		"XDG_RUNTIME_DIR": "run",
-		"OMARCHY_PATH":    "omarchy",
+		"KAIZIAN_PATH":    "kaizian",
 		"PATH":            "bin",
 	} {
 		path := filepath.Join(home, dir)
@@ -421,7 +421,7 @@ func setupWriterTestEnv(t *testing.T) string {
 		}
 		t.Setenv(key, path)
 	}
-	t.Setenv("OMARCHY_THEME_SKIP_BACKGROUND", "")
+	t.Setenv("KAIZIAN_THEME_SKIP_BACKGROUND", "")
 	t.Setenv("AETHER_EXTRA_THEME_DIRS", "")
 	return home
 }
@@ -624,7 +624,7 @@ func TestStandaloneWriterReturnsGenerationErrors(t *testing.T) {
 				if err := os.WriteFile(filepath.Join(os.Getenv("PATH"), "bash"), []byte("#!/bin/sh\nprintf hook > \"$AETHER_TEST_HOOK\"\n"), 0o755); err != nil {
 					t.Fatal(err)
 				}
-				writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+				writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 				if tc.name == "missing templates" {
 					writer.templatesDir = "missing"
 				}
@@ -634,7 +634,7 @@ func TestStandaloneWriterReturnsGenerationErrors(t *testing.T) {
 				if apply {
 					var result *ApplyResult
 					result, err = writer.ApplyTheme(state, tc.settings)
-					if result == nil || result.Success || result.IsOmarchy || result.ThemePath != target {
+					if result == nil || result.Success || result.IsKaizian || result.ThemePath != target {
 						t.Fatalf("unexpected failure result: %+v", result)
 					}
 				} else {
@@ -670,7 +670,7 @@ func TestApplyThemeReturnsEditorErrorsBeforeCustomApps(t *testing.T) {
 			writeWriterTestFile(t, filepath.Join(custom, "config.json"), `{"template":"theme.ini"}`)
 			writeWriterTestFile(t, filepath.Join(custom, "theme.ini"), "{background}")
 
-			writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+			writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 			result, err := writer.ApplyTheme(NewThemeState(), Settings{IncludedApps: map[string]bool{editor: true}})
 			if err == nil || !strings.Contains(err.Error(), wantError) || result == nil || result.Success {
 				t.Fatalf("ApplyTheme() = %+v, %v; want %q error", result, err, wantError)
@@ -685,7 +685,7 @@ func TestApplyThemeReturnsEditorErrorsBeforeCustomApps(t *testing.T) {
 func TestApplyThemeReturnsCustomAppError(t *testing.T) {
 	setupWriterTestEnv(t)
 	writeWriterTestFile(t, filepath.Join(platform.CustomDir(), "broken", "config.json"), "invalid json")
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 	result, err := writer.ApplyTheme(NewThemeState(), Settings{})
 	if err == nil || !strings.Contains(err.Error(), "process custom apps") || !strings.Contains(err.Error(), "broken") || result == nil || result.Success {
 		t.Fatalf("ApplyTheme() = %+v, %v; want custom app error", result, err)
@@ -696,16 +696,16 @@ func TestGenerateOnlyReturnsVSCodeExportError(t *testing.T) {
 	setupWriterTestEnv(t)
 	target := platform.ThemeDir()
 	writeWriterTestFile(t, filepath.Join(target, "vscode-extension"), "not a directory")
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 	err := writer.GenerateOnly(NewThemeState(), Settings{IncludeVscode: true}, target)
 	if err == nil || !strings.Contains(err.Error(), "export VSCode extension") {
 		t.Fatalf("GenerateOnly() error = %v, want VSCode export error", err)
 	}
 }
 
-func TestGenerateOmarchyV4OnlyCopiesSelfSourceMedia(t *testing.T) {
+func TestGenerateKaizianV4OnlyCopiesSelfSourceMedia(t *testing.T) {
 	setupWriterTestEnv(t)
-	target := platform.OmarchyThemeDir()
+	target := platform.KaizianThemeDir()
 	state := NewThemeState()
 	state.WallpaperPath = filepath.Join(target, "backgrounds", "wall.png")
 	state.AdditionalImages = []string{filepath.Join(target, "backgrounds", "extra.png")}
@@ -713,40 +713,40 @@ func TestGenerateOmarchyV4OnlyCopiesSelfSourceMedia(t *testing.T) {
 	writeWriterTestFile(t, state.AdditionalImages[0], "extra")
 	archive := filepath.Join(target, "backgrounds", "archive", "keep.jpg")
 	writeWriterTestFile(t, archive, "archived wallpaper")
-	if err := omarchy.MarkManagedTheme(target); err != nil {
+	if err := kaizian.MarkManagedTheme(target); err != nil {
 		t.Fatal(err)
 	}
-	writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
-	if err := writer.GenerateOmarchyV4Only(state, Settings{}, target); err != nil {
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+	if err := writer.GenerateKaizianV4Only(state, Settings{}, target); err != nil {
 		t.Fatal(err)
 	}
 	assertWriterTestFile(t, state.WallpaperPath, "wallpaper")
 	assertWriterTestFile(t, state.AdditionalImages[0], "extra")
 	assertWriterTestFile(t, filepath.Join(target, "preview.png"), "wallpaper")
 	assertWriterTestFile(t, archive, "archived wallpaper")
-	if err := writer.GenerateOmarchyV4Only(NewThemeState(), Settings{}, target); err != nil {
+	if err := writer.GenerateKaizianV4Only(NewThemeState(), Settings{}, target); err != nil {
 		t.Fatal(err)
 	}
 	assertWriterTestFile(t, archive, "archived wallpaper")
 	assertWriterTestFile(t, state.WallpaperPath, "wallpaper")
 }
 
-func TestApplyOmarchyThemeKeepsBundleTransactionThroughActivation(t *testing.T) {
+func TestApplyKaizianThemeKeepsBundleTransactionThroughActivation(t *testing.T) {
 	for _, basename := range []string{"wall.png", "different.png"} {
 		for _, failure := range []string{"success", "background", "theme", "color only"} {
 			t.Run(basename+"/"+failure, func(t *testing.T) {
 				home := setupWriterTestEnv(t)
-				target := platform.OmarchyThemeDir()
+				target := platform.KaizianThemeDir()
 				oldBackground := filepath.Join(target, "backgrounds", "wall.png")
 				writeWriterTestFile(t, oldBackground, "old wallpaper\n")
 				writeWriterTestFile(t, filepath.Join(target, "backgrounds", "extra.png"), "old extra\n")
 				writeWriterTestFile(t, filepath.Join(target, "colors.toml"), "old colors\n")
 				writeWriterTestFile(t, filepath.Join(target, "preview.png"), "old preview\n")
-				if err := omarchy.MarkManagedTheme(target); err != nil {
+				if err := kaizian.MarkManagedTheme(target); err != nil {
 					t.Fatal(err)
 				}
-				writeWriterTestFile(t, filepath.Join(omarchy.CurrentStateDir(), "theme.name"), "aether\n")
-				backgroundLink := filepath.Join(omarchy.CurrentStateDir(), "background")
+				writeWriterTestFile(t, filepath.Join(kaizian.CurrentStateDir(), "theme.name"), "aether\n")
+				backgroundLink := filepath.Join(kaizian.CurrentStateDir(), "background")
 				if err := os.Symlink(oldBackground, backgroundLink); err != nil {
 					t.Fatal(err)
 				}
@@ -757,7 +757,7 @@ func TestApplyOmarchyThemeKeepsBundleTransactionThroughActivation(t *testing.T) 
 				t.Setenv("AETHER_BACKGROUND_LINK", backgroundLink)
 				t.Setenv("AETHER_TEST_FAILURE", failure)
 				script := `#!/bin/sh
-printf '%s|%s\n' "$OMARCHY_THEME_SKIP_BACKGROUND" "$*" >> "$AETHER_COMMAND_LOG"
+printf '%s|%s\n' "$KAIZIAN_THEME_SKIP_BACKGROUND" "$*" >> "$AETHER_COMMAND_LOG"
 if [ "$1 $2 $3" = "theme bg set" ]; then
     if [ ! -f "$4" ]; then
         printf 'missing background: %s\n' "$4" >&2
@@ -776,7 +776,7 @@ if [ "$1 $2" = "theme set" ] && [ "$AETHER_TEST_FAILURE" != "success" ]; then
     exit 7
 fi
 `
-				if err := os.WriteFile(filepath.Join(os.Getenv("PATH"), "omarchy"), []byte(script), 0o755); err != nil {
+				if err := os.WriteFile(filepath.Join(os.Getenv("PATH"), "kaizian"), []byte(script), 0o755); err != nil {
 					t.Fatal(err)
 				}
 				state := NewThemeState()
@@ -786,9 +786,9 @@ fi
 				if failure == "color only" {
 					state.WallpaperPath = ""
 				}
-				writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+				writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 				result, err := writer.ApplyTheme(state, DefaultApplySettings())
-				if result == nil || !result.IsOmarchy || result.ThemePath != target || result.Success != (failure == "success") {
+				if result == nil || !result.IsKaizian || result.ThemePath != target || result.Success != (failure == "success") {
 					t.Fatalf("unexpected result: %+v, err = %v", result, err)
 				}
 				wantCommands := "|theme bg set " + wallpaperDest + "\n1|theme set aether\n"
@@ -846,23 +846,23 @@ fi
 	}
 }
 
-func TestApplyOmarchyThemeRestoresCopiedRuntimeBackground(t *testing.T) {
+func TestApplyKaizianThemeRestoresCopiedRuntimeBackground(t *testing.T) {
 	for _, basename := range []string{"wall.png", "different.png"} {
 		for _, failure := range []string{"theme", "background", "color only"} {
 			t.Run(basename+"/"+failure, func(t *testing.T) {
 				home := setupWriterTestEnv(t)
-				target := platform.OmarchyThemeDir()
+				target := platform.KaizianThemeDir()
 				sourceBackground := filepath.Join(target, "backgrounds", "wall.png")
 				writeWriterTestFile(t, sourceBackground, "bundle wallpaper\n")
 				writeWriterTestFile(t, filepath.Join(target, "colors.toml"), "old colors\n")
-				if err := omarchy.MarkManagedTheme(target); err != nil {
+				if err := kaizian.MarkManagedTheme(target); err != nil {
 					t.Fatal(err)
 				}
-				runtimeTheme := filepath.Join(omarchy.CurrentStateDir(), "theme")
+				runtimeTheme := filepath.Join(kaizian.CurrentStateDir(), "theme")
 				runtimeBackground := filepath.Join(runtimeTheme, "backgrounds", "wall.png")
 				writeWriterTestFile(t, runtimeBackground, "runtime wallpaper\n")
-				writeWriterTestFile(t, filepath.Join(omarchy.CurrentStateDir(), "theme.name"), "aether\n")
-				backgroundLink := filepath.Join(omarchy.CurrentStateDir(), "background")
+				writeWriterTestFile(t, filepath.Join(kaizian.CurrentStateDir(), "theme.name"), "aether\n")
+				backgroundLink := filepath.Join(kaizian.CurrentStateDir(), "background")
 				if err := os.Symlink(runtimeBackground, backgroundLink); err != nil {
 					t.Fatal(err)
 				}
@@ -879,7 +879,7 @@ replace_runtime_theme() {
     /bin/mkdir -p "$AETHER_RUNTIME_THEME/backgrounds" || exit 9
     printf 'replacement wallpaper\n' > "$AETHER_RUNTIME_THEME/backgrounds/$AETHER_RUNTIME_FILENAME"
 }
-printf '%s|%s\n' "$OMARCHY_THEME_SKIP_BACKGROUND" "$*" >> "$AETHER_COMMAND_LOG"
+printf '%s|%s\n' "$KAIZIAN_THEME_SKIP_BACKGROUND" "$*" >> "$AETHER_COMMAND_LOG"
 if [ "$1 $2" = "theme set" ]; then
     replace_runtime_theme
     printf 'activation failed\n' >&2
@@ -897,7 +897,7 @@ if [ "$1 $2 $3" = "theme bg set" ]; then
     fi
 fi
 `
-				if err := os.WriteFile(filepath.Join(os.Getenv("PATH"), "omarchy"), []byte(script), 0o755); err != nil {
+				if err := os.WriteFile(filepath.Join(os.Getenv("PATH"), "kaizian"), []byte(script), 0o755); err != nil {
 					t.Fatal(err)
 				}
 				state := NewThemeState()
@@ -915,9 +915,9 @@ fi
 					wantCommands = "|theme bg set " + wallpaperDest + "\n"
 					wantError = "background failed"
 				}
-				writer := NewWriter(omarchyV4TestTemplates, "testdata/v4")
+				writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
 				result, err := writer.ApplyTheme(state, Settings{})
-				if result == nil || result.Success || !result.IsOmarchy || err == nil || !strings.Contains(err.Error(), wantError) {
+				if result == nil || result.Success || !result.IsKaizian || err == nil || !strings.Contains(err.Error(), wantError) {
 					t.Fatalf("ApplyTheme() = %+v, %v; want %q", result, err, wantError)
 				}
 				if strings.Contains(err.Error(), "restore previous background") {
@@ -939,7 +939,7 @@ fi
 				assertWriterTestFile(t, filepath.Join(runtimeTheme, "backgrounds", basename), "replacement wallpaper\n")
 				if basename != "wall.png" {
 					if _, err := os.Stat(runtimeBackground); !os.IsNotExist(err) {
-						t.Fatalf("Aether wrote the old wallpaper into Omarchy runtime state: %v", err)
+						t.Fatalf("Aether wrote the old wallpaper into Kaizian runtime state: %v", err)
 					}
 				}
 				entries, err := os.ReadDir(recoveryRoot)
@@ -951,26 +951,26 @@ fi
 	}
 }
 
-func TestApplyOmarchyThemeDoesNotActivateAfterGenerationFailure(t *testing.T) {
+func TestApplyKaizianThemeDoesNotActivateAfterGenerationFailure(t *testing.T) {
 	home := setupWriterTestEnv(t)
 	commandLog := filepath.Join(home, "commands")
 	t.Setenv("AETHER_COMMAND_LOG", commandLog)
-	if err := os.WriteFile(filepath.Join(os.Getenv("PATH"), "omarchy"), []byte("#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(os.Getenv("PATH"), "kaizian"), []byte("#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	target := platform.OmarchyThemeDir()
+	target := platform.KaizianThemeDir()
 	writeWriterTestFile(t, filepath.Join(target, "colors.toml"), "old colors")
-	if err := omarchy.MarkManagedTheme(target); err != nil {
+	if err := kaizian.MarkManagedTheme(target); err != nil {
 		t.Fatal(err)
 	}
-	writer := NewWriter(omarchyV4TestTemplates, "missing")
+	writer := NewWriter(kaizianV4TestTemplates, "missing")
 	result, err := writer.ApplyTheme(NewThemeState(), Settings{})
 	if err == nil || result == nil || result.Success {
 		t.Fatalf("ApplyTheme() = %+v, %v; want generation failure", result, err)
 	}
 	assertWriterTestFile(t, filepath.Join(target, "colors.toml"), "old colors")
 	if _, err := os.Stat(commandLog); !os.IsNotExist(err) {
-		t.Fatalf("Omarchy ran after generation failed: %v", err)
+		t.Fatalf("Kaizian ran after generation failed: %v", err)
 	}
 }
 
@@ -980,14 +980,14 @@ func TestReplaceThemeDirRetainsBackupWhenRollbackFails(t *testing.T) {
 	staging := filepath.Join(root, ".aether-staging")
 	writeWriterTestFile(t, filepath.Join(target, "colors.toml"), "old colors")
 	writeWriterTestFile(t, filepath.Join(staging, "colors.toml"), "new colors")
-	if err := omarchy.MarkManagedTheme(target); err != nil {
+	if err := kaizian.MarkManagedTheme(target); err != nil {
 		t.Fatal(err)
 	}
 	err := replaceThemeDir(staging, target, func() error {
 		writeWriterTestFile(t, filepath.Join(staging, "block"), "cannot move installed theme here")
 		return os.ErrPermission
 	})
-	if err == nil || !strings.Contains(err.Error(), "move failed Omarchy theme aside") {
+	if err == nil || !strings.Contains(err.Error(), "move failed Kaizian theme aside") {
 		t.Fatalf("replaceThemeDir() error = %v, want rollback failure", err)
 	}
 	backups, globErr := filepath.Glob(filepath.Join(root, ".aether.backup-*"))

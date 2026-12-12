@@ -1,4 +1,4 @@
-package omarchy
+package kaizian
 
 import (
 	"crypto/sha256"
@@ -15,7 +15,7 @@ import (
 
 const managedMarker = ".aether-managed"
 
-// Capabilities describes the installed Omarchy integration.
+// Capabilities describes the installed Kaizian integration.
 type Capabilities struct {
 	Available    bool     `json:"available"`
 	Version      string   `json:"version"`
@@ -41,22 +41,22 @@ var themeOverrideAppSet = map[string]bool{
 	"vscode":    true,
 }
 
-// ThemeOverrideApps returns applications whose per-theme files Omarchy reads.
+// ThemeOverrideApps returns applications whose per-theme files Kaizian reads.
 func ThemeOverrideApps() []string {
 	return append([]string(nil), themeOverrideApps...)
 }
 
-// SupportsThemeOverride reports whether Omarchy consumes an app override file.
+// SupportsThemeOverride reports whether Kaizian consumes an app override file.
 func SupportsThemeOverride(app string) bool {
 	return themeOverrideAppSet[app]
 }
 
-// IsInstalled reports whether the public Omarchy command is available.
+// IsInstalled reports whether the public Kaizian command is available.
 func IsInstalled() bool {
-	return runtime.GOOS == "linux" && platform.CommandExists("omarchy")
+	return runtime.GOOS == "linux" && platform.CommandExists("kaizian")
 }
 
-// DetectCapabilities returns the native paths and active theme for Omarchy.
+// DetectCapabilities returns the native paths and active theme for Kaizian.
 func DetectCapabilities() Capabilities {
 	capabilities := Capabilities{
 		Available:    IsInstalled(),
@@ -68,22 +68,22 @@ func DetectCapabilities() Capabilities {
 	if !capabilities.Available {
 		return capabilities
 	}
-	if output, err := platform.RunSync("omarchy", "version"); err == nil {
+	if output, err := platform.RunSync("kaizian", "version"); err == nil {
 		capabilities.Version = strings.TrimSpace(output)
 	}
 	return capabilities
 }
 
-// UserThemesDir returns Omarchy's native user theme root.
+// UserThemesDir returns Kaizian's native user theme root.
 func UserThemesDir() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".config", "omarchy", "themes")
+	return filepath.Join(home, ".config", "kaizian", "themes")
 }
 
-// CurrentStateDir returns Omarchy's authoritative runtime theme directory.
+// CurrentStateDir returns Kaizian's authoritative runtime theme directory.
 func CurrentStateDir() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".local", "state", "omarchy", "current")
+	return filepath.Join(home, ".local", "state", "kaizian", "current")
 }
 
 // CurrentThemeColorsPath returns the active native theme's colors.toml.
@@ -116,8 +116,8 @@ func ThemeExists(name string) bool {
 	return false
 }
 
-// ActivateTheme applies a source theme through Omarchy's public CLI. When a
-// wallpaper is supplied, Omarchy preserves the current background until the
+// ActivateTheme applies a source theme through Kaizian's public CLI. When a
+// wallpaper is supplied, Kaizian preserves the current background until the
 // requested image can be selected explicitly.
 func ActivateTheme(name, wallpaper string) error {
 	return ActivateThemeWithInstall(name, wallpaper, func(activate func() error) error {
@@ -132,7 +132,7 @@ func ActivateTheme(name, wallpaper string) error {
 // in Aether's data directory when selected. This does not serialize transactions.
 func ActivateThemeWithInstall(name, wallpaper string, install func(activate func() error) error) error {
 	if !IsInstalled() {
-		return fmt.Errorf("omarchy is not installed")
+		return fmt.Errorf("kaizian is not installed")
 	}
 	if err := validateThemeName(name); err != nil {
 		return err
@@ -150,7 +150,7 @@ func ActivateThemeWithInstall(name, wallpaper string, install func(activate func
 		if !info.Mode().IsRegular() {
 			return fmt.Errorf("previous background is not a regular file: %s", previousBackground)
 		}
-		// Omarchy replaces copied runtime themes, so even an existing path can
+		// Kaizian replaces copied runtime themes, so even an existing path can
 		// name different bytes after failure. Keep recovery media outside it.
 		recoveryRoot := filepath.Join(platform.DataDir(), "background-recovery")
 		if err := os.MkdirAll(recoveryRoot, 0o700); err != nil {
@@ -188,20 +188,20 @@ func ActivateThemeWithInstall(name, wallpaper string, install func(activate func
 		}
 		activationStarted = true
 		if wallpaper == "" {
-			if _, err := platform.RunSync("omarchy", "theme", "set", name); err != nil {
-				return fmt.Errorf("activate Omarchy theme %q: %w", name, err)
+			if _, err := platform.RunSync("kaizian", "theme", "set", name); err != nil {
+				return fmt.Errorf("activate Kaizian theme %q: %w", name, err)
 			}
 			return nil
 		}
 
-		if _, err := platform.RunSync("omarchy", "theme", "bg", "set", wallpaper); err != nil {
-			return fmt.Errorf("set Omarchy background: %w", err)
+		if _, err := platform.RunSync("kaizian", "theme", "bg", "set", wallpaper); err != nil {
+			return fmt.Errorf("set Kaizian background: %w", err)
 		}
 		if _, err := platform.RunSyncEnv(
-			map[string]string{"OMARCHY_THEME_SKIP_BACKGROUND": "1"},
-			"omarchy", "theme", "set", name,
+			map[string]string{"KAIZIAN_THEME_SKIP_BACKGROUND": "1"},
+			"kaizian", "theme", "set", name,
 		); err != nil {
-			return fmt.Errorf("activate Omarchy theme %q: %w", name, err)
+			return fmt.Errorf("activate Kaizian theme %q: %w", name, err)
 		}
 		return nil
 	})
@@ -213,7 +213,7 @@ func ActivateThemeWithInstall(name, wallpaper string, install func(activate func
 			}
 		}
 		keepSnapshot = restorePath == snapshot
-		if _, restoreErr := platform.RunSync("omarchy", "theme", "bg", "set", restorePath); restoreErr != nil {
+		if _, restoreErr := platform.RunSync("kaizian", "theme", "bg", "set", restorePath); restoreErr != nil {
 			keepSnapshot = true
 			return fmt.Errorf("%w; restore previous background: %v; recovery copy: %s", err, restoreErr, snapshot)
 		}
@@ -251,7 +251,7 @@ func currentBackgroundPath() string {
 	return path
 }
 
-// RevertTheme activates the last non-Aether Omarchy theme.
+// RevertTheme activates the last non-Aether Kaizian theme.
 func RevertTheme() error {
 	current := GetCurrentThemeName()
 	if current == "" || !IsManagedThemeDir(filepath.Join(UserThemesDir(), current)) {
@@ -261,17 +261,17 @@ func RevertTheme() error {
 	data, err := os.ReadFile(previousThemeFile())
 	if err != nil {
 		if !os.IsNotExist(err) {
-			return fmt.Errorf("read previous Omarchy theme: %w", err)
+			return fmt.Errorf("read previous Kaizian theme: %w", err)
 		}
 		data = []byte("tokyo-night")
 	}
 	name := strings.TrimSpace(string(data))
 	if err := validateThemeName(name); err != nil {
-		return fmt.Errorf("invalid previous Omarchy theme: %w", err)
+		return fmt.Errorf("invalid previous Kaizian theme: %w", err)
 	}
-	_, err = platform.RunSync("omarchy", "theme", "set", name)
+	_, err = platform.RunSync("kaizian", "theme", "set", name)
 	if err != nil {
-		return fmt.Errorf("restore Omarchy theme %q: %w", name, err)
+		return fmt.Errorf("restore Kaizian theme %q: %w", name, err)
 	}
 	return nil
 }
@@ -288,18 +288,18 @@ func rememberPreviousTheme(next string) error {
 		return fmt.Errorf("create Aether config directory: %w", err)
 	}
 	if err := os.WriteFile(previousThemeFile(), []byte(current+"\n"), 0o644); err != nil {
-		return fmt.Errorf("remember current Omarchy theme: %w", err)
+		return fmt.Errorf("remember current Kaizian theme: %w", err)
 	}
 	return nil
 }
 
 func previousThemeFile() string {
-	return filepath.Join(platform.ConfigDir(), "previous-omarchy-theme")
+	return filepath.Join(platform.ConfigDir(), "previous-kaizian-theme")
 }
 
 func validateThemeName(name string) error {
 	if name == "" || name == "." || name == ".." || strings.HasPrefix(name, ".") || filepath.Base(name) != name {
-		return fmt.Errorf("invalid Omarchy theme name %q", name)
+		return fmt.Errorf("invalid Kaizian theme name %q", name)
 	}
 	return nil
 }

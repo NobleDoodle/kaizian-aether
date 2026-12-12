@@ -15,7 +15,7 @@
         getCachedThumbnail,
         loadThumbnail,
     } from '$lib/stores/imagecache.svelte';
-    import type {omarchy} from '../../../../wailsjs/go/models';
+    import type {kaizian} from '../../../../wailsjs/go/models';
     import EmptyState from '$lib/components/shared/EmptyState.svelte';
     import LoadingState from '$lib/components/shared/LoadingState.svelte';
     import ViewHeader from '$lib/components/shared/ViewHeader.svelte';
@@ -23,16 +23,16 @@
     import {getCardSize} from '$lib/stores/cardsize.svelte';
     import {THEME_CARD_MIN_WIDTH} from './BlueprintCard.svelte';
     import {
-        getOmarchyCapabilities,
-        refreshOmarchyCapabilities,
-    } from '$lib/stores/omarchy.svelte';
+        getKaizianCapabilities,
+        refreshKaizianCapabilities,
+    } from '$lib/stores/kaizian.svelte';
 
-    type Theme = omarchy.Theme;
+    type Theme = kaizian.Theme;
 
     let themes = $state<Theme[]>([]);
     let isLoading = $state(true);
     let applyingName = $state('');
-    let capabilities = $derived(getOmarchyCapabilities());
+    let capabilities = $derived(getKaizianCapabilities());
 
     onMount(() => {
         loadThemes();
@@ -41,10 +41,10 @@
     async function loadThemes() {
         isLoading = true;
         try {
-            const {LoadOmarchyThemes} = await import(
+            const {LoadKaizianThemes} = await import(
                 '../../../../wailsjs/go/main/App'
             );
-            const result = await LoadOmarchyThemes();
+            const result = await LoadKaizianThemes();
             themes = Array.isArray(result) ? result : [];
             // Load wallpaper previews into global cache
             for (const theme of themes) {
@@ -84,11 +84,11 @@
         if (applyingName || !theme.canApply) return;
         applyingName = theme.name;
         try {
-            const {ApplyOmarchyThemeByName} = await import(
+            const {ApplyKaizianThemeByName} = await import(
                 '../../../../wailsjs/go/main/App'
             );
-            await ApplyOmarchyThemeByName(theme.name);
-            await refreshOmarchyCapabilities();
+            await ApplyKaizianThemeByName(theme.name);
+            await refreshKaizianCapabilities();
             await loadThemes();
             showToast(`Applied theme: ${theme.name}`);
         } catch (error: unknown) {
@@ -116,12 +116,12 @@
 <div class="flex h-full flex-col">
     <ViewHeader>
         <h2 class="text-fg-primary text-[13.5px] font-semibold">
-            Omarchy themes
+            Kaizian themes
         </h2>
         {#if !isLoading}
             <span class="text-fg-dimmed text-[12px]"
                 >{themes.length} installed{#if capabilities.version}
-                    · Omarchy {capabilities.version}{/if}</span
+                    · Kaizian {capabilities.version}{/if}</span
             >
         {/if}
         <div class="ml-auto flex items-center gap-2">
@@ -134,8 +134,8 @@
             <LoadingState message="Loading system themes…" />
         {:else if themes.length === 0}
             <EmptyState
-                title="No Omarchy themes found"
-                body="Create a theme in the editor or install one with Omarchy."
+                title="No Kaizian themes found"
+                body="Create a theme in the editor or install one with Kaizian."
             >
                 {#snippet icon()}
                     <svg
@@ -226,7 +226,7 @@
                                     onclick={() => handleApply(theme)}
                                     disabled={!!applyingName || !theme.canApply}
                                     title={theme.canApply
-                                        ? 'Apply with Omarchy'
+                                        ? 'Apply with Kaizian'
                                         : 'This theme is available for editing only'}
                                     >{applyingName === theme.name
                                         ? 'Applying...'

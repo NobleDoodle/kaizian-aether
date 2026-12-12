@@ -38,7 +38,7 @@ func ManagedUpgradeError() error {
 }
 
 // detectPackageUpdateCommand returns an update command when pacman owns the
-// running executable. Omarchy and AUR helpers also update AUR packages, so
+// running executable. Kaizian and AUR helpers also update AUR packages, so
 // they come before plain pacman.
 func detectPackageUpdateCommand() string {
 	if runtime.GOOS != "linux" || !commandExists("pacman") {
@@ -56,8 +56,8 @@ func detectPackageUpdateCommand() string {
 	if exec.CommandContext(ctx, "pacman", "-Qqo", executable).Run() != nil {
 		return ""
 	}
-	if commandExists("omarchy-update") {
-		return "omarchy-update"
+	if commandExists("kaizian-update") {
+		return "kaizian-update"
 	}
 	for _, helper := range []string{"yay", "paru"} {
 		if commandExists(helper) {

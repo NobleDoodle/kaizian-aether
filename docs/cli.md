@@ -17,7 +17,7 @@ aether --generate ~/Wallpapers/sunset.jpg
 # Import Base16 color scheme
 aether --import-base16 ~/themes/dracula.yaml
 
-# Import colors.toml (omarchy/ethereal format)
+# Import colors.toml (kaizian/ethereal format)
 aether --import-colors-toml ~/themes/colors.toml
 ```
 
@@ -149,7 +149,7 @@ See [Base16 documentation](base16.md) for format details and color mapping.
 
 ### Import Colors.toml
 
-Import a flat colors.toml file (compatible with omarchy/ethereal themes):
+Import a flat colors.toml file (compatible with kaizian/ethereal themes):
 
 ```bash
 aether --import-colors-toml /path/to/colors.toml
@@ -166,7 +166,7 @@ aether --import-colors-toml /path/to/colors.toml
 
 ```bash
 # Import colors.toml
-aether --import-colors-toml /usr/share/omarchy/themes/ethereal/colors.toml
+aether --import-colors-toml /usr/share/kaizian/themes/ethereal/colors.toml
 
 # Import with wallpaper
 aether --import-colors-toml ~/themes/colors.toml --wallpaper ~/wallpaper.jpg
@@ -187,16 +187,16 @@ color1 = "#ff6188"
 color15 = "#ffcead"
 ```
 
-### Omarchy Shell Selectors
+### Kaizian Shell Selectors
 
-Wallpaper and blueprint selectors run as native `omarchy-shell` plugins rather than CLI widget modes:
+Wallpaper and blueprint selectors run as native `kaizian-shell` plugins rather than CLI widget modes:
 
 ```bash
-omarchy-shell shell toggle aether.wallpapers '{}'
-omarchy-shell shell toggle aether.blueprints '{}'
+kaizian-shell shell toggle aether.wallpapers '{}'
+kaizian-shell shell toggle aether.blueprints '{}'
 ```
 
-See [Omarchy shell plugins](quickshell.md) for installation and controls.
+See [Kaizian shell plugins](quickshell.md) for installation and controls.
 
 ### Open with Tab
 
@@ -505,9 +505,9 @@ aether --generate "$wallpaper"
 Add to `~/.config/hypr/hyprland.conf`:
 
 ```conf
-# Native Omarchy shell selectors
-bind = SUPER ALT, W, exec, omarchy-shell shell toggle aether.wallpapers '{}'
-bind = SUPER ALT, B, exec, omarchy-shell shell toggle aether.blueprints '{}'
+# Native Kaizian shell selectors
+bind = SUPER ALT, W, exec, kaizian-shell shell toggle aether.wallpapers '{}'
+bind = SUPER ALT, B, exec, kaizian-shell shell toggle aether.blueprints '{}'
 
 # Generate theme from current wallpaper
 bind = $mainMod ALT, T, exec, aether --generate $(hyprctl hyprpaper listactive | head -1 | cut -d' ' -f2)
@@ -531,9 +531,9 @@ Aether respects standard XDG directories:
 ### `AETHER_EXTRA_THEME_DIRS`
 
 Colon-separated list of additional directories to scan for themes shown
-in the **System Themes** tab. These are searched **before** the omarchy
-defaults (`~/.config/omarchy/themes`, `$OMARCHY_PATH/themes` or
-`/usr/share/omarchy/themes`,
+in the **System Themes** tab. These are searched **before** the kaizian
+defaults (`~/.config/kaizian/themes`, `$KAIZIAN_PATH/themes` or
+`/usr/share/kaizian/themes`,
 `~/.config/themes`), so a theme with the same name in a custom directory
 wins.
 
@@ -541,5 +541,5 @@ wins.
 AETHER_EXTRA_THEME_DIRS="$HOME/dotfiles/themes:$HOME/work/themes" aether
 ```
 
-Useful if you keep themes in a non-omarchy location (e.g. your dotfiles
+Useful if you keep themes in a non-kaizian location (e.g. your dotfiles
 repo) or run a distro that puts themes elsewhere.

@@ -20,9 +20,9 @@ Saved theme folders contain both the original image and the blurred variant.
 
 ## Wallpaper-only changes
 
-On Omarchy, use `Wallpaper only` in Local, Wallhaven, or Favorites to change the background.
+On Kaizian, use `Wallpaper only` in Local, Wallhaven, or Favorites to change the background.
 This action preserves the active theme and its colors.
-It requires Omarchy's public background command.
+It requires Kaizian's public background command.
 
 ## Filter Categories
 

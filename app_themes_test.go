@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"aether/internal/omarchy"
+	"aether/internal/kaizian"
 	"aether/internal/platform"
 	"aether/internal/theme"
 )
@@ -23,10 +23,10 @@ func TestThemeFolderExists(t *testing.T) {
 			t.Setenv("PATH", bin)
 			root := platform.SavedThemesDir()
 			if native {
-				if err := os.WriteFile(filepath.Join(bin, "omarchy"), []byte("#!/bin/sh\n"), 0o755); err != nil {
+				if err := os.WriteFile(filepath.Join(bin, "kaizian"), []byte("#!/bin/sh\n"), 0o755); err != nil {
 					t.Fatal(err)
 				}
-				root = omarchy.UserThemesDir()
+				root = kaizian.UserThemesDir()
 			}
 			app := NewApp()
 			if app.ThemeFolderExists("midnight") {
@@ -81,10 +81,10 @@ func TestWallpaperOnlyPreservesActiveTheme(t *testing.T) {
 	log := filepath.Join(t.TempDir(), "commands")
 	t.Setenv("AETHER_COMMAND_LOG", log)
 	script := "#!/bin/sh\nprintf '%s|%s\\n' \"$#\" \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"
-	if err := os.WriteFile(filepath.Join(bin, "omarchy"), []byte(script), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(bin, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	active := filepath.Join(omarchy.CurrentStateDir(), "theme.name")
+	active := filepath.Join(kaizian.CurrentStateDir(), "theme.name")
 	if err := os.MkdirAll(filepath.Dir(active), 0o700); err != nil {
 		t.Fatal(err)
 	}
@@ -108,7 +108,7 @@ func TestWallpaperOnlyPreservesActiveTheme(t *testing.T) {
 	if err != nil || string(current) != "existing-theme\n" || app.state.Palette != before {
 		t.Fatal("wallpaper-only operation changes the theme")
 	}
-	if _, err := os.Stat(platform.OmarchyThemeDir()); !os.IsNotExist(err) {
+	if _, err := os.Stat(platform.KaizianThemeDir()); !os.IsNotExist(err) {
 		t.Fatalf("wallpaper-only operation creates a theme: %v", err)
 	}
 }
@@ -122,8 +122,8 @@ func TestSaveAndApplyThemeActivatesTheRenderedVariant(t *testing.T) {
 	t.Setenv("PATH", bin)
 	log := filepath.Join(t.TempDir(), "commands")
 	t.Setenv("AETHER_COMMAND_LOG", log)
-	script := "#!/bin/sh\nprintf '%s|%s\\n' \"$OMARCHY_THEME_SKIP_BACKGROUND\" \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"
-	if err := os.WriteFile(filepath.Join(bin, "omarchy"), []byte(script), 0o755); err != nil {
+	script := "#!/bin/sh\nprintf '%s|%s\\n' \"$KAIZIAN_THEME_SKIP_BACKGROUND\" \"$*\" >> \"$AETHER_COMMAND_LOG\"\n"
+	if err := os.WriteFile(filepath.Join(bin, "kaizian"), []byte(script), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	source := writeTestImage(t, t.TempDir(), "source.png", 16, 16)

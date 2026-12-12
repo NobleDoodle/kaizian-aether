@@ -1,4 +1,4 @@
-// Aether blueprint selector for the Omarchy shell overlay.
+// Aether blueprint selector for the Kaizian shell overlay.
 //
 // Reads `aether --list-blueprints --json`, shows a vertical list of
 // (name + 8-color palette swatch row) entries in a centered card, lets the

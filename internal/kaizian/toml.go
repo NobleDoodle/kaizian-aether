@@ -1,4 +1,4 @@
-package omarchy
+package kaizian
 
 import (
 	"fmt"
@@ -7,7 +7,7 @@ import (
 )
 
 // slotChains lists the native semantic key before legacy ANSI aliases. This
-// matches Omarchy's own resolver when a theme contains both forms.
+// matches Kaizian's own resolver when a theme contains both forms.
 var slotChains = [16][]string{
 	0:  {"background", "bg", "color0", "black"},
 	1:  {"red", "color1"},
@@ -70,16 +70,16 @@ var nativeColorValuePattern = regexp.MustCompile(`^[A-Za-z0-9#(),.%+/_ -]+$`)
 func ValidateNativeColors(colors map[string]string) error {
 	for key, value := range colors {
 		if !nativeColorKeyPattern.MatchString(key) {
-			return fmt.Errorf("native Omarchy color key %q is invalid", key)
+			return fmt.Errorf("native Kaizian color key %q is invalid", key)
 		}
 		if nativePaletteKeys[key] || ansiColorKeyPattern.MatchString(key) {
-			return fmt.Errorf("native Omarchy color key %q is reserved", key)
+			return fmt.Errorf("native Kaizian color key %q is reserved", key)
 		}
 		if _, editable := editableColorKeys[key]; editable {
-			return fmt.Errorf("native Omarchy color key %q is reserved", key)
+			return fmt.Errorf("native Kaizian color key %q is reserved", key)
 		}
 		if value == "" || !nativeColorValuePattern.MatchString(value) {
-			return fmt.Errorf("native Omarchy color %q has an invalid value", key)
+			return fmt.Errorf("native Kaizian color %q has an invalid value", key)
 		}
 	}
 	return nil
@@ -171,9 +171,9 @@ func ParseColorsToml(content string) (colors [16]string, bg, fg, mode string) {
 // selection_background) when present.
 //
 // It accepts the legacy color0-15 form, the standard semantic form (black,
-// red, …, bright_white) and omarchy's semantic form (bg, fg, muted,
+// red, …, bright_white) and kaizian's semantic form (bg, fg, muted,
 // the fg/bg shade ramp), falling back across them per slot via slotChains so a
-// colorN-free omarchy theme still reconstructs a full palette.
+// colorN-free kaizian theme still reconstructs a full palette.
 //
 // The `mode` return is "light" / "dark" when the file declares it; empty when
 // silent, so callers can distinguish "publisher didn't say" from an explicit

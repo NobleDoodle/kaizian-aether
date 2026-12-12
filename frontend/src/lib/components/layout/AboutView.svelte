@@ -7,22 +7,22 @@
     const links: Link[] = [
         {
             label: 'GitHub',
-            url: 'https://github.com/omacom/aether',
+            url: 'https://github.com/NobleDoodle/kaizian-aether',
             description: 'Source code and issues',
         },
         {
             label: 'Documentation',
-            url: 'https://github.com/omacom/aether/tree/master/docs',
+            url: 'https://github.com/NobleDoodle/kaizian-aether/tree/master/docs',
             description: 'CLI, installation, custom apps, and templates',
         },
         {
             label: 'Releases',
-            url: 'https://github.com/omacom/aether/releases/latest',
+            url: 'https://github.com/NobleDoodle/kaizian-aether/releases/latest',
             description: 'Latest release notes and downloads',
         },
         {
-            label: 'Omarchy',
-            url: 'https://omarchy.org',
+            label: 'Kaizian',
+            url: 'https://github.com/NobleDoodle/kaizian',
             description: 'The Linux desktop Aether is built for',
         },
     ];

@@ -34,7 +34,7 @@ type ExternalImportPreview struct {
 	ThemeName        string   `json:"theme_name,omitempty"`
 	Mode             string   `json:"mode,omitempty"` // "light" | "dark" | ""
 	Edit             bool     `json:"edit"`           // load into the editor without applying (aether://...&edit=true)
-	OmarchyThemeName string   `json:"omarchy_theme_name,omitempty"`
+	KaizianThemeName string   `json:"kaizian_theme_name,omitempty"`
 }
 
 // loadPendingImport reads the staged file, stores it in memory, and emits
@@ -73,7 +73,7 @@ func (a *App) buildPreview(imp *pending.Import) ExternalImportPreview {
 		Wallpaper:        imp.Wallpaper,
 		Mode:             imp.Mode,
 		Edit:             imp.Edit,
-		OmarchyThemeName: imp.OmarchyThemeName,
+		KaizianThemeName: imp.KaizianThemeName,
 	}
 
 	if imp.ExternalTheme != "" {
@@ -141,7 +141,7 @@ func (a *App) stageImportIntoState(expectedSourceURL string) (*pending.Import, e
 	if err != nil {
 		return nil, fmt.Errorf("parse import: %w", err)
 	}
-	if bp == nil && imp.OmarchyThemeName != "" {
+	if bp == nil && imp.KaizianThemeName != "" {
 		if current, loadErr := blueprint.ImportCurrentColorsToml(); loadErr == nil {
 			bp = current
 		} else {
@@ -210,16 +210,16 @@ func (a *App) stageImportIntoState(expectedSourceURL string) (*pending.Import, e
 }
 
 // ConfirmExternalImport stages the pending assets, then applies them or installs
-// the requested named Omarchy theme. Used by the confirmation dialog.
+// the requested named Kaizian theme. Used by the confirmation dialog.
 func (a *App) ConfirmExternalImport(expectedSourceURL string) error {
 	imp, err := a.stageImportIntoState(expectedSourceURL)
 	if err != nil {
 		return err
 	}
 
-	if imp.OmarchyThemeName != "" {
-		if err := a.writer.InstallOmarchyTheme(a.state, theme.DefaultApplySettings(), imp.OmarchyThemeName); err != nil {
-			return fmt.Errorf("install Omarchy theme: %w", err)
+	if imp.KaizianThemeName != "" {
+		if err := a.writer.InstallKaizianTheme(a.state, theme.DefaultApplySettings(), imp.KaizianThemeName); err != nil {
+			return fmt.Errorf("install Kaizian theme: %w", err)
 		}
 		a.emitIPCStateChanged()
 		return nil

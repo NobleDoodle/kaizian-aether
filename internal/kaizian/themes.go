@@ -1,4 +1,4 @@
-package omarchy
+package kaizian
 
 import (
 	"io"
@@ -19,7 +19,7 @@ var slugInvalid = regexp.MustCompile(`[^a-z0-9_-]+`)
 var slugCollapse = regexp.MustCompile(`-+`)
 
 // SlugifyThemeName normalises a user-typed theme name into a value that's
-// safe to use as a directory/symlink name and that omarchy's menu can
+// safe to use as a directory/symlink name and that kaizian's menu can
 // select without quoting issues. Spaces and punctuation become hyphens;
 // the result is lowercase. Returns "" if the input has no usable
 // characters, so callers can reject empty slugs.
@@ -30,7 +30,7 @@ func SlugifyThemeName(name string) string {
 	return strings.Trim(s, "-_")
 }
 
-// Theme represents a discovered Omarchy theme.
+// Theme represents a discovered Kaizian theme.
 type Theme struct {
 	Name              string              `json:"name"`
 	Path              string              `json:"path"`
@@ -53,12 +53,12 @@ type Theme struct {
 }
 
 // AETHER_EXTRA_THEME_DIRS is a colon-separated list of additional
-// directories to scan for system themes, prepended to the omarchy
+// directories to scan for system themes, prepended to the kaizian
 // defaults. Empty entries are ignored.
 const extraThemeDirsEnv = "AETHER_EXTRA_THEME_DIRS"
 
 // themeSearchDirs returns theme roots in overlay precedence order. Aether
-// extension roots come first, followed by Omarchy user themes, stock themes,
+// extension roots come first, followed by Kaizian user themes, stock themes,
 // and the standalone fallback.
 func themeSearchDirs() []string {
 	home, err := os.UserHomeDir()
@@ -91,9 +91,9 @@ func themeSearchDirs() []string {
 }
 
 func stockThemesDir() string {
-	root := os.Getenv("OMARCHY_PATH")
+	root := os.Getenv("KAIZIAN_PATH")
 	if root == "" {
-		root = "/usr/share/omarchy"
+		root = "/usr/share/kaizian"
 	}
 	return filepath.Join(root, "themes")
 }
@@ -130,7 +130,7 @@ func mergedBackgrounds(name string, sources []string) []string {
 		}
 	}
 	home, _ := os.UserHomeDir()
-	for _, image := range listBackgrounds(filepath.Join(home, ".config", "omarchy", "backgrounds", name)) {
+	for _, image := range listBackgrounds(filepath.Join(home, ".config", "kaizian", "backgrounds", name)) {
 		byName[filepath.Base(image)] = image
 	}
 
@@ -264,8 +264,8 @@ func readThemeIconSelection(sources []string) icontheme.Selection {
 }
 
 // TokyoNightDefaults loads the tokyo-night palette and its first
-// wallpaper (the "0-" file, by omarchy's naming convention) from a
-// local omarchy install. Returns ok=false on standalone systems where
+// wallpaper (the "0-" file, by kaizian's naming convention) from a
+// local kaizian install. Returns ok=false on standalone systems where
 // the theme isn't present.
 func TokyoNightDefaults() (palette [16]string, wallpaper string, ok bool) {
 	themes, err := LoadAllThemes()

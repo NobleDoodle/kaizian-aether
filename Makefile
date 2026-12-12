@@ -1,4 +1,4 @@
-.PHONY: build dev test clean install install-omarchy-plugins
+.PHONY: build dev test clean install install-kaizian-plugins
 
 WEBKIT_TAGS := $(shell pkg-config --exists webkit2gtk-4.0 2>/dev/null || echo "-tags webkit2_41")
 
@@ -19,10 +19,10 @@ else
 	-update-desktop-database $(HOME)/.local/share/applications 2>/dev/null
 	-gtk-update-icon-cache -f $(HOME)/.local/share/icons/hicolor 2>/dev/null
 	-xdg-mime default li.oever.aether.url-handler.desktop x-scheme-handler/aether 2>/dev/null
-	@if command -v omarchy >/dev/null 2>&1; then $(MAKE) install-omarchy-plugins; fi
+	@if command -v kaizian >/dev/null 2>&1; then $(MAKE) install-kaizian-plugins; fi
 endif
 
-install-omarchy-plugins:
+install-kaizian-plugins:
 	AETHER_PLUGIN_SOURCE_DIR="$(CURDIR)/contrib/quickshell" contrib/quickshell/install.sh
 
 dev:
@@ -30,7 +30,7 @@ dev:
 
 test:
 	go test ./internal/... ./cli/...
-	go test -ldflags "-X aether/internal/update.packageUpdateCommand=omarchy-update" ./internal/update ./cli
+	go test -ldflags "-X aether/internal/update.packageUpdateCommand=kaizian-update" ./internal/update ./cli
 
 clean:
 	rm -rf build/bin

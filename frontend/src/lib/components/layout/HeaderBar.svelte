@@ -12,15 +12,15 @@
     import ReleaseIndicator from '$lib/components/layout/ReleaseIndicator.svelte';
     import aetherLogo from '../../../assets/aether-logo.png';
     import {
-        getOmarchyAvailable,
-        initOmarchyCapabilities,
-    } from '$lib/stores/omarchy.svelte';
+        getKaizianAvailable,
+        initKaizianCapabilities,
+    } from '$lib/stores/kaizian.svelte';
 
     let activeTab = $derived(getActiveTab());
     let isMac = $state(false);
-    let omarchyAvailable = $derived(getOmarchyAvailable());
+    let kaizianAvailable = $derived(getKaizianAvailable());
 
-    initOmarchyCapabilities();
+    initKaizianCapabilities();
 
     onMount(async () => {
         try {
@@ -67,13 +67,13 @@
         },
         {
             id: 'system',
-            label: 'Omarchy',
+            label: 'Kaizian',
             // Paintbrush / Brush
             icon: '<path d="M18.37 2.63a2.12 2.12 0 0 1 3 3L14 13l-4 1 1-4z"/><path d="M9 14.5A3.5 3.5 0 0 0 5.5 18c-1.2 0-2.5.7-2.5 2 2 0 4.5-1 5.5-3.5"/>',
         },
     ];
     let visibleTabs = $derived(
-        tabs.filter(tab => tab.id !== 'system' || omarchyAvailable)
+        tabs.filter(tab => tab.id !== 'system' || kaizianAvailable)
     );
 </script>
 

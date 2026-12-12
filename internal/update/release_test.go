@@ -44,7 +44,7 @@ func (transport *failingTransport) RoundTrip(*http.Request) (*http.Response, err
 
 func TestManagedCheckSkipsHTTP(t *testing.T) {
 	previousCommand := packageUpdateCommand
-	packageUpdateCommand = "omarchy-update"
+	packageUpdateCommand = "kaizian-update"
 	t.Cleanup(func() { packageUpdateCommand = previousCommand })
 	transport := &failingTransport{}
 	previous := http.DefaultTransport
@@ -58,7 +58,7 @@ func TestManagedCheckSkipsHTTP(t *testing.T) {
 	if transport.called {
 		t.Fatal("managed check made an HTTP request")
 	}
-	if release.CurrentVersion != "4.30.0" || release.UpdateCommand != "omarchy-update" || release.UpdateAvailable || release.LatestVersion != "" {
+	if release.CurrentVersion != "4.30.0" || release.UpdateCommand != "kaizian-update" || release.UpdateAvailable || release.LatestVersion != "" {
 		t.Errorf("managed release = %+v", release)
 	}
 }
@@ -70,7 +70,7 @@ func TestCheck(t *testing.T) {
 		}
 		_, _ = w.Write([]byte(`{
 			"tag_name": "v3.1.0",
-			"html_url": "https://github.com/omacom/aether/releases/tag/v3.1.0",
+			"html_url": "https://github.com/NobleDoodle/kaizian-aether/releases/tag/v3.1.0",
 			"assets": [{"name": "aether-linux-amd64", "browser_download_url": "https://example.com/aether"}]
 		}`))
 	}))

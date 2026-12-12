@@ -4,7 +4,7 @@ import (
 	"fmt"
 
 	"aether/internal/color"
-	"aether/internal/omarchy"
+	"aether/internal/kaizian"
 )
 
 func validateBlueprint(bp *Blueprint) error {
@@ -27,7 +27,7 @@ func validateBlueprint(bp *Blueprint) error {
 			return fmt.Errorf("extended color %q is not a hex color", key)
 		}
 	}
-	if err := omarchy.ValidateNativeColors(bp.Palette.NativeColors); err != nil {
+	if err := kaizian.ValidateNativeColors(bp.Palette.NativeColors); err != nil {
 		return err
 	}
 	for app, overrides := range bp.AppOverrides {

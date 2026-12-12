@@ -367,7 +367,7 @@ export namespace main {
 	    additionalImages: string[];
 	    extendedColors: Record<string, string>;
 	    nativeColors: Record<string, string>;
-	    installToOmarchy: boolean;
+	    installToKaizian: boolean;
 	    appOverrides: Record<string, any>;
 	    iconTheme: icontheme.Selection;
 	
@@ -386,7 +386,7 @@ export namespace main {
 	        this.additionalImages = source["additionalImages"];
 	        this.extendedColors = source["extendedColors"];
 	        this.nativeColors = source["nativeColors"];
-	        this.installToOmarchy = source["installToOmarchy"];
+	        this.installToKaizian = source["installToKaizian"];
 	        this.appOverrides = source["appOverrides"];
 	        this.iconTheme = this.convertValues(source["iconTheme"], icontheme.Selection);
 	    }
@@ -419,7 +419,7 @@ export namespace main {
 	    theme_name?: string;
 	    mode?: string;
 	    edit: boolean;
-	    omarchy_theme_name?: string;
+	    kaizian_theme_name?: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new ExternalImportPreview(source);
@@ -436,7 +436,7 @@ export namespace main {
 	        this.theme_name = source["theme_name"];
 	        this.mode = source["mode"];
 	        this.edit = source["edit"];
-	        this.omarchy_theme_name = source["omarchy_theme_name"];
+	        this.kaizian_theme_name = source["kaizian_theme_name"];
 	    }
 	}
 	export class ExtractFromImagesResult {
@@ -652,7 +652,7 @@ export namespace main {
 
 }
 
-export namespace omarchy {
+export namespace kaizian {
 	
 	export class Capabilities {
 	    available: boolean;
@@ -806,7 +806,7 @@ export namespace theme {
 	
 	export class ApplyResult {
 	    success: boolean;
-	    isOmarchy: boolean;
+	    isKaizian: boolean;
 	    themePath: string;
 	
 	    static createFrom(source: any = {}) {
@@ -816,7 +816,7 @@ export namespace theme {
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.success = source["success"];
-	        this.isOmarchy = source["isOmarchy"];
+	        this.isKaizian = source["isKaizian"];
 	        this.themePath = source["themePath"];
 	    }
 	}

@@ -56,17 +56,17 @@ func TestValidateBlueprintRejectsReservedNativeColor(t *testing.T) {
 	}
 }
 
-func TestImportCurrentColorsTomlPrefersActiveOmarchyTheme(t *testing.T) {
+func TestImportCurrentColorsTomlPrefersActiveKaizianTheme(t *testing.T) {
 	home := t.TempDir()
 	binDir := t.TempDir()
 	t.Setenv("HOME", home)
 	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("PATH", binDir)
-	if err := os.WriteFile(filepath.Join(binDir, "omarchy"), []byte("#!/bin/sh\n"), 0o755); err != nil {
+	if err := os.WriteFile(filepath.Join(binDir, "kaizian"), []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
-	writeTestColorsToml(t, filepath.Join(home, ".local", "state", "omarchy", "current", "theme", "colors.toml"), "#111111")
+	writeTestColorsToml(t, filepath.Join(home, ".local", "state", "kaizian", "current", "theme", "colors.toml"), "#111111")
 	writeTestColorsToml(t, filepath.Join(home, ".config", "aether", "theme", "colors.toml"), "#eeeeee")
 
 	bp, err := ImportCurrentColorsToml()

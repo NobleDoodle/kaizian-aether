@@ -19,10 +19,10 @@ vi.mock('../wailsjs/go/main/App', () => ({
     GetThumbnail: vi.fn().mockResolvedValue('/thumbnail.png'),
     ReadImageAsDataURL: vi.fn().mockResolvedValue('data:image/png;base64,AA=='),
 }));
-vi.mock('../src/lib/stores/omarchy.svelte', () => ({
-    getOmarchyAvailable: () => true,
-    getOmarchyCapabilities: () => ({overrideApps: []}),
-    initOmarchyCapabilities: vi.fn().mockResolvedValue(undefined),
+vi.mock('../src/lib/stores/kaizian.svelte', () => ({
+    getKaizianAvailable: () => true,
+    getKaizianCapabilities: () => ({overrideApps: []}),
+    initKaizianCapabilities: vi.fn().mockResolvedValue(undefined),
 }));
 
 const remote = 'https://example.com/wallpaper.png';

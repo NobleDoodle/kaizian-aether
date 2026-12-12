@@ -1,4 +1,4 @@
-package omarchy
+package kaizian
 
 import (
 	"os"
@@ -23,8 +23,8 @@ func TestThemeSearchDirsExtraDirsFirst(t *testing.T) {
 
 	home, _ := os.UserHomeDir()
 	expectedDefaults := []string{
-		filepath.Join(home, ".config", "omarchy", "themes"),
-		filepath.Join("/usr/share/omarchy", "themes"),
+		filepath.Join(home, ".config", "kaizian", "themes"),
+		filepath.Join("/usr/share/kaizian", "themes"),
 		filepath.Join(home, ".config", "themes"),
 	}
 	for i, want := range expectedDefaults {
@@ -112,13 +112,13 @@ bright_cyan = "#add8e6"
 
 func TestLoadAllThemesComposesNativeOverlay(t *testing.T) {
 	home := t.TempDir()
-	omarchyRoot := t.TempDir()
+	kaizianRoot := t.TempDir()
 	t.Setenv("HOME", home)
-	t.Setenv("OMARCHY_PATH", omarchyRoot)
+	t.Setenv("KAIZIAN_PATH", kaizianRoot)
 	t.Setenv(extraThemeDirsEnv, "")
 
-	stock := filepath.Join(omarchyRoot, "themes", "native")
-	user := filepath.Join(home, ".config", "omarchy", "themes", "native")
+	stock := filepath.Join(kaizianRoot, "themes", "native")
+	user := filepath.Join(home, ".config", "kaizian", "themes", "native")
 	for _, dir := range []string{filepath.Join(stock, "backgrounds"), filepath.Join(user, "backgrounds")} {
 		if err := os.MkdirAll(dir, 0o755); err != nil {
 			t.Fatal(err)
@@ -192,9 +192,9 @@ hyprland_active_border = "45deg #ff0000 #0000ff"
 func TestLoadAllThemesSkipsInvalidSymlinkTargets(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
-	t.Setenv("OMARCHY_PATH", t.TempDir())
+	t.Setenv("KAIZIAN_PATH", t.TempDir())
 	t.Setenv(extraThemeDirsEnv, "")
-	userRoot := filepath.Join(home, ".config", "omarchy", "themes")
+	userRoot := filepath.Join(home, ".config", "kaizian", "themes")
 	if err := os.MkdirAll(userRoot, 0o755); err != nil {
 		t.Fatal(err)
 	}

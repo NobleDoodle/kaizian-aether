@@ -150,7 +150,7 @@ Optional script that runs after the symlink is created. Must be executable (`chm
 
 ### How It Works
 
-Custom app templates are part of standalone mode. On Omarchy, Aether emits only files the native theme loader consumes and leaves additional application support to Omarchy hooks.
+Custom app templates are part of standalone mode. On Kaizian, Aether emits only files the native theme loader consumes and leaves additional application support to Kaizian hooks.
 
 1. Aether processes the template with color variables
 2. Writes the result to `~/.config/aether/theme/{appname}-{template}`
@@ -217,4 +217,4 @@ cp -r examples/custom/apps/* ~/.config/aether/custom/
 
 ## See Also
 
-- [omarchy-theme-hook](https://github.com/imbypass/omarchy-theme-hook/) - A clean solution to extend your Omarchy theme to other apps.
+- [kaizian-theme-hook](https://github.com/imbypass/kaizian-theme-hook/) - A clean solution to extend your Kaizian theme to other apps.

@@ -66,14 +66,14 @@ func CustomDir() string {
 	return filepath.Join(ConfigDir(), "custom")
 }
 
-// OmarchyThemesDir returns Omarchy's native ~/.config/omarchy/themes path.
-func OmarchyThemesDir() string {
-	return filepath.Join(homeDir(), ".config", "omarchy", "themes")
+// KaizianThemesDir returns Kaizian's native ~/.config/kaizian/themes path.
+func KaizianThemesDir() string {
+	return filepath.Join(homeDir(), ".config", "kaizian", "themes")
 }
 
-// OmarchyThemeDir returns ~/.config/omarchy/themes/aether.
-func OmarchyThemeDir() string {
-	return filepath.Join(OmarchyThemesDir(), "aether")
+// KaizianThemeDir returns ~/.config/kaizian/themes/aether.
+func KaizianThemeDir() string {
+	return filepath.Join(KaizianThemesDir(), "aether")
 }
 
 // WallpaperDir returns ~/Wallpapers, the default local scan directory.

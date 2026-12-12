@@ -1,4 +1,4 @@
-export interface OmarchyCapabilities {
+export interface KaizianCapabilities {
     available: boolean;
     version: string;
     themesDir: string;
@@ -7,7 +7,7 @@ export interface OmarchyCapabilities {
     overrideApps: string[];
 }
 
-const EMPTY_CAPABILITIES: OmarchyCapabilities = {
+const EMPTY_CAPABILITIES: KaizianCapabilities = {
     available: false,
     version: '',
     themesDir: '',
@@ -16,34 +16,34 @@ const EMPTY_CAPABILITIES: OmarchyCapabilities = {
     overrideApps: [],
 };
 
-let capabilities = $state<OmarchyCapabilities>({...EMPTY_CAPABILITIES});
+let capabilities = $state<KaizianCapabilities>({...EMPTY_CAPABILITIES});
 let initialized = false;
 let initialization: Promise<void> | null = null;
 
-export function getOmarchyCapabilities(): OmarchyCapabilities {
+export function getKaizianCapabilities(): KaizianCapabilities {
     return capabilities;
 }
 
-export function getOmarchyAvailable(): boolean {
+export function getKaizianAvailable(): boolean {
     return capabilities.available;
 }
 
-export async function refreshOmarchyCapabilities(): Promise<void> {
+export async function refreshKaizianCapabilities(): Promise<void> {
     try {
-        const {GetOmarchyCapabilities} = await import(
+        const {GetKaizianCapabilities} = await import(
             '../../../wailsjs/go/main/App'
         );
-        capabilities = await GetOmarchyCapabilities();
+        capabilities = await GetKaizianCapabilities();
     } catch {
         capabilities = {...EMPTY_CAPABILITIES};
     }
     initialized = true;
 }
 
-export function initOmarchyCapabilities(): Promise<void> {
+export function initKaizianCapabilities(): Promise<void> {
     if (initialized) return Promise.resolve();
     if (!initialization) {
-        initialization = refreshOmarchyCapabilities().finally(() => {
+        initialization = refreshKaizianCapabilities().finally(() => {
             initialization = null;
         });
     }

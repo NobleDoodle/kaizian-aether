@@ -8,7 +8,7 @@ import (
 	"sort"
 
 	"aether/internal/extraction"
-	"aether/internal/omarchy"
+	"aether/internal/kaizian"
 	"aether/internal/platform"
 	"aether/internal/template"
 	"aether/internal/theme"
@@ -183,7 +183,7 @@ func runCurrentTheme(args []string) int {
 		return 1
 	}
 
-	colors, bg, fg, _ := omarchy.ParseColorsToml(string(data))
+	colors, bg, fg, _ := kaizian.ParseColorsToml(string(data))
 
 	if jsonOut {
 		colorSlice := colors[:]
