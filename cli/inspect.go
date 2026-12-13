@@ -172,8 +172,17 @@ func runShowVariables(args []string, templatesFS embed.FS) int {
 func runCurrentTheme(args []string) int {
 	jsonOut, _ := stripJSON(args)
 
-	colorsPath := filepath.Join(platform.ThemeDir(), "colors.toml")
+	// Kaizian's current theme is what the desktop shows; Aether's own output
+	// folder only stands in for it without Kaizian.
+	name := ""
+	colorsPath := kaizian.CurrentThemeColorsPath()
 	data, err := os.ReadFile(colorsPath)
+	if err == nil {
+		name = kaizian.GetCurrentThemeName()
+	} else {
+		colorsPath = filepath.Join(platform.ThemeDir(), "colors.toml")
+		data, err = os.ReadFile(colorsPath)
+	}
 	if err != nil {
 		msg := "No theme currently applied (colors.toml not found)"
 		if jsonOut {
@@ -192,10 +201,15 @@ func runCurrentTheme(args []string) int {
 			"background": bg,
 			"foreground": fg,
 			"path":       colorsPath,
+			"name":       name,
 		})
 	}
 
-	fmt.Printf("Current theme (from %s):\n", colorsPath)
+	if name != "" {
+		fmt.Printf("Current theme: %s (from %s):\n", name, colorsPath)
+	} else {
+		fmt.Printf("Current theme (from %s):\n", colorsPath)
+	}
 	if bg != "" {
 		fmt.Printf("  background: %s\n", bg)
 	}

@@ -37,10 +37,16 @@ var semanticOrder = [16]string{
 
 // ThemeWatcher polls colors.toml and emits a Wails event on change.
 // Prefers the active kaizian theme and falls back to Aether's own.
+//
+// A Kaizian theme switch replaces the whole current/theme folder and then
+// rewrites current/theme.name, so the watcher also follows that name: a
+// switch emits "kaizian-theme-changed" with the new name once it is final,
+// and the colors again in case they were read mid-swap.
 type ThemeWatcher struct {
 	paths    []string
 	lastPath string
 	lastMod  time.Time
+	lastName string
 	stop     chan struct{}
 }
 
@@ -83,6 +89,7 @@ func (w *ThemeWatcher) CurrentColors() map[string]string {
 
 // Start begins polling the file for changes. Call from app.startup.
 func (w *ThemeWatcher) Start(ctx context.Context) {
+	w.lastName = kaizian.GetCurrentThemeName()
 	if path, mtime := w.resolveAndStat(); path != "" {
 		w.lastPath = path
 		w.lastMod = mtime
@@ -94,6 +101,23 @@ func (w *ThemeWatcher) Start(ctx context.Context) {
 	go w.poll(ctx)
 }
 
+// check reports what changed since the last call: the colors file (moved,
+// or written since) and the Kaizian theme's name.
+func (w *ThemeWatcher) check() (colorsPath string, colorsChanged bool, name string, nameChanged bool) {
+	name = kaizian.GetCurrentThemeName()
+	nameChanged = name != w.lastName
+	w.lastName = name
+
+	path, mtime := w.resolveAndStat()
+	if path == "" {
+		return "", false, name, nameChanged
+	}
+	colorsChanged = path != w.lastPath || !mtime.Equal(w.lastMod)
+	w.lastPath = path
+	w.lastMod = mtime
+	return path, colorsChanged || nameChanged, name, nameChanged
+}
+
 func (w *ThemeWatcher) poll(ctx context.Context) {
 	ticker := time.NewTicker(2 * time.Second)
 	defer ticker.Stop()
@@ -103,17 +127,14 @@ func (w *ThemeWatcher) poll(ctx context.Context) {
 		case <-w.stop:
 			return
 		case <-ticker.C:
-			path, mtime := w.resolveAndStat()
-			if path == "" {
-				continue
+			path, colorsChanged, name, nameChanged := w.check()
+			if colorsChanged && path != "" {
+				if colors := parseColorsTOML(path); colors != nil {
+					wailsrt.EventsEmit(ctx, "theme-colors-changed", colors)
+				}
 			}
-			if path == w.lastPath && !mtime.After(w.lastMod) {
-				continue
-			}
-			w.lastPath = path
-			w.lastMod = mtime
-			if colors := parseColorsTOML(path); colors != nil {
-				wailsrt.EventsEmit(ctx, "theme-colors-changed", colors)
+			if nameChanged {
+				wailsrt.EventsEmit(ctx, "kaizian-theme-changed", name)
 			}
 		}
 	}

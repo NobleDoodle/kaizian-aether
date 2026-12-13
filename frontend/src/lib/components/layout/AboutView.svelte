@@ -12,7 +12,7 @@
         },
         {
             label: 'Documentation',
-            url: 'https://github.com/NobleDoodle/kaizian-aether/tree/master/docs',
+            url: 'https://github.com/NobleDoodle/kaizian-aether/tree/main/docs',
             description: 'CLI, installation, custom apps, and templates',
         },
         {

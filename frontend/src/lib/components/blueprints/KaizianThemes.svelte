@@ -1,5 +1,6 @@
 <script lang="ts">
     import {onMount} from 'svelte';
+    import {EventsOn} from '../../../../wailsjs/runtime/runtime';
     import {
         setPalette,
         setExtendedColors,
@@ -36,10 +37,16 @@
 
     onMount(() => {
         loadThemes();
+        // A switch made outside Aether (the theme picker, the menu, a
+        // script) moves the "current" badge too, without a loading flash.
+        return EventsOn('kaizian-theme-changed', () => {
+            refreshKaizianCapabilities();
+            loadThemes(true);
+        });
     });
 
-    async function loadThemes() {
-        isLoading = true;
+    async function loadThemes(quiet = false) {
+        if (!quiet) isLoading = true;
         try {
             const {LoadKaizianThemes} = await import(
                 '../../../../wailsjs/go/main/App'

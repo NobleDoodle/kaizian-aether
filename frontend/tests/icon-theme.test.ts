@@ -25,6 +25,16 @@ vi.mock('../wailsjs/go/main/App', () => ({
     GetIconThemePreview: vi.fn().mockResolvedValue({samples: []}),
     LoadKaizianThemes: vi.fn().mockResolvedValue([]),
 }));
+const runtimeEvents = vi.hoisted(
+    () => new Map<string, (...data: unknown[]) => void>()
+);
+vi.mock('../wailsjs/runtime/runtime', async importOriginal => ({
+    ...(await importOriginal<object>()),
+    EventsOn: (name: string, callback: (...data: unknown[]) => void) => {
+        runtimeEvents.set(name, callback);
+        return () => runtimeEvents.delete(name);
+    },
+}));
 vi.mock('../src/lib/stores/kaizian.svelte', () => ({
     getKaizianAvailable: () => true,
     getKaizianCapabilities: () => ({overrideApps: ['kitty']}),
@@ -132,6 +142,35 @@ test('an Kaizian theme import replaces the previous icon selection', async () =>
         mode: 'explicit',
         id: 'Native-Icons',
     });
+});
+
+test('a theme switch outside Aether moves the Current badge', async () => {
+    const native = (name: string, isCurrentTheme: boolean) => ({
+        name,
+        colors: [...DEFAULT_PALETTE],
+        wallpapers: [],
+        isCurrentTheme,
+    });
+    vi.mocked(LoadKaizianThemes).mockResolvedValue([
+        native('gruvbox', false),
+        native('tokyo-night', true),
+    ]);
+    const {target} = render(KaizianThemes, {});
+    await settle();
+    const currentCard = () =>
+        [...target.querySelectorAll('span')]
+            .find(span => span.textContent?.trim() === 'Current')
+            ?.closest('.p-3')?.textContent ?? '';
+    expect(currentCard()).toContain('tokyo-night');
+
+    vi.mocked(LoadKaizianThemes).mockResolvedValue([
+        native('gruvbox', true),
+        native('tokyo-night', false),
+    ]);
+    runtimeEvents.get('kaizian-theme-changed')!('gruvbox');
+    await settle();
+    expect(currentCard()).toContain('gruvbox');
+    expect(currentCard()).not.toContain('tokyo-night');
 });
 
 test('the chooser selects an installed theme and preserves it while Icons is disabled', async () => {
