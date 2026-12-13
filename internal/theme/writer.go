@@ -394,6 +394,9 @@ func (w *Writer) generateKaizianTheme(state *ThemeState, settings Settings, outp
 	if err := kaizian.MarkManagedTheme(staging); err != nil {
 		return fmt.Errorf("mark Kaizian theme as Aether-managed: %w", err)
 	}
+	if err := shareThemeDir(staging); err != nil {
+		return fmt.Errorf("make Kaizian theme readable: %w", err)
+	}
 	if activateName == "" {
 		return replaceThemeDir(staging, outputPath, nil)
 	}
@@ -689,6 +692,26 @@ func writeThemePreview(themeDir, wallpaper string) error {
 		return fmt.Errorf("write Kaizian theme preview: %w", err)
 	}
 	return nil
+}
+
+// shareThemeDir gives a generated theme the modes of Kaizian's own themes:
+// 0755 directories and 0644 files. The staging directory comes from MkdirTemp
+// (0700) and a downloaded wallpaper arrives 0600; kaizian-theme-set copies
+// those modes into the current theme, where other readers expect them open.
+func shareThemeDir(root string) error {
+	return filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		switch {
+		case entry.Type()&fs.ModeSymlink != 0:
+			return nil
+		case entry.IsDir():
+			return os.Chmod(path, 0o755)
+		default:
+			return os.Chmod(path, 0o644)
+		}
+	})
 }
 
 // replaceThemeDir keeps the backup until activation succeeds. On failure the

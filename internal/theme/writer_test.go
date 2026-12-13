@@ -999,3 +999,39 @@ func TestReplaceThemeDirRetainsBackupWhenRollbackFails(t *testing.T) {
 		t.Fatalf("rollback error does not identify recovery path: %v", err)
 	}
 }
+
+// A downloaded wallpaper arrives 0600 and the staging folder 0700; a saved
+// theme must still be readable like Kaizian's own, since kaizian-theme-set
+// copies its modes into the current theme.
+func TestGenerateKaizianV4OnlyMakesThemeReadable(t *testing.T) {
+	setupWriterTestEnv(t)
+	source := filepath.Join(t.TempDir(), "wallhaven-test.jpg")
+	writeWriterTestFile(t, source, "wallpaper")
+	if err := os.Chmod(source, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	state := NewThemeState()
+	state.WallpaperPath = source
+	target := filepath.Join(t.TempDir(), "themes", "rohan")
+	writer := NewWriter(kaizianV4TestTemplates, "testdata/v4")
+	if err := writer.GenerateKaizianV4Only(state, Settings{}, target); err != nil {
+		t.Fatal(err)
+	}
+	err := filepath.Walk(target, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		want := os.FileMode(0o644)
+		if info.IsDir() {
+			want = 0o755
+		}
+		if got := info.Mode().Perm(); got != want {
+			t.Errorf("%s mode = %o, want %o", path, got, want)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertWriterTestFile(t, filepath.Join(target, "backgrounds", "wallhaven-test.jpg"), "wallpaper")
+}
