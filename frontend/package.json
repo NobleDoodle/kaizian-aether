@@ -1,7 +1,7 @@
 {
   "name": "aether",
   "private": true,
-  "version": "4.33.0-kaizian.6",
+  "version": "4.33.0-kaizian.7",
   "description": "Desktop theme generator - extract colors from wallpapers and apply cohesive themes",
   "type": "module",
   "engines": {

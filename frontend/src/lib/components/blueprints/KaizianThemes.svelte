@@ -13,10 +13,15 @@
     } from '$lib/stores/theme.svelte';
     import {setActiveTab, showToast} from '$lib/stores/ui.svelte';
     import {
-        forgetCachedImage,
         getCachedThumbnail,
         loadThumbnail,
     } from '$lib/stores/imagecache.svelte';
+    import {
+        PREVIEW_DURATION,
+        getPreviewRevision,
+        getPreviewingName,
+        makeThemePreview,
+    } from '$lib/stores/themePreview.svelte';
     import type {kaizian} from '../../../../wailsjs/go/models';
     import EmptyState from '$lib/components/shared/EmptyState.svelte';
     import LoadingState from '$lib/components/shared/LoadingState.svelte';
@@ -34,7 +39,16 @@
     let themes = $state<Theme[]>([]);
     let isLoading = $state(true);
     let applyingName = $state('');
-    let previewingName = $state('');
+    let previewingName = $derived(getPreviewingName());
+    // A preview taken from here or from the offer after saving: show it.
+    let seenRevision = 0;
+    $effect(() => {
+        const revision = getPreviewRevision();
+        if (revision !== seenRevision) {
+            seenRevision = revision;
+            loadThemes(true);
+        }
+    });
     let capabilities = $derived(getKaizianCapabilities());
 
     onMount(() => {
@@ -86,34 +100,6 @@
         if (loadThemeIntoState(theme)) {
             setActiveTab('editor');
             showToast(`Loaded theme: ${theme.name}`);
-        }
-    }
-
-    // Retakes the picture the way Kaizian's own previews are made: Kaizian
-    // photographs a desktop in the theme out of sight (no AI involved).
-    async function handleMakePreview(theme: Theme) {
-        if (previewingName || !theme.isUserTheme) return;
-        previewingName = theme.name;
-        showToast(`Taking the preview of ${theme.name}; this takes about three minutes`);
-        try {
-            const {MakeKaizianThemePreview} = await import(
-                '../../../../wailsjs/go/main/App'
-            );
-            const picture = await MakeKaizianThemePreview(theme.name);
-            forgetCachedImage(picture);
-            if (theme.preview) forgetCachedImage(theme.preview);
-            await loadThemes(true);
-            showToast(`New preview for ${theme.name}`);
-        } catch (error: unknown) {
-            const message =
-                typeof error === 'string'
-                    ? error
-                    : error instanceof Error
-                      ? error.message
-                      : 'Failed to take the preview';
-            showToast(message);
-        } finally {
-            previewingName = '';
         }
     }
 
@@ -226,9 +212,13 @@
                                 <button
                                     type="button"
                                     class="bg-bg-primary/85 border-border text-fg-secondary hover:text-fg-primary hover:bg-bg-hover disabled:text-fg-dimmed absolute right-2 top-2 h-6 border px-2 text-[11px] font-medium transition-colors disabled:cursor-default"
-                                    onclick={() => handleMakePreview(theme)}
+                                    onclick={() =>
+                                        makeThemePreview(
+                                            theme.name,
+                                            theme.preview
+                                        )}
                                     disabled={!!previewingName}
-                                    title="Photograph a desktop in this theme, like every Kaizian preview (about three minutes)"
+                                    title="Photograph a desktop in this theme, like every Kaizian preview ({PREVIEW_DURATION})"
                                     >{previewingName === theme.name
                                         ? 'Taking preview...'
                                         : 'Remake preview'}</button

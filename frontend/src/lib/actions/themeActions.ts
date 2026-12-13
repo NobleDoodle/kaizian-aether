@@ -1,4 +1,5 @@
 import type {main} from '../../../wailsjs/go/models';
+import {offerThemePreview} from '$lib/stores/themePreview.svelte';
 import {
     showToast,
     getLiveApply,
@@ -204,6 +205,9 @@ export async function saveAndApplyTheme(
         showToast(
             updateExisting ? `Applied: ${name}` : `Saved and applied: ${name}`
         );
+        // A new Kaizian theme's preview is a copy of its wallpaper until
+        // Kaizian photographs its desktop: offer that once it is applied.
+        if (!updateExisting) offerThemePreview(name);
         return true;
     } catch (e: unknown) {
         showToast(

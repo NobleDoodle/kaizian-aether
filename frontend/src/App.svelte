@@ -99,6 +99,7 @@
     import CommandPalette from '$lib/components/shared/CommandPalette.svelte';
     import ExternalImportDialog from '$lib/components/ExternalImportDialog.svelte';
     import ApplySaveDialog from '$lib/components/layout/ApplySaveDialog.svelte';
+    import ThemePreviewOffer from '$lib/components/layout/ThemePreviewOffer.svelte';
     import {initKeyboardShortcuts, registerShortcut} from '$lib/utils/keyboard';
     import {
         hexToRgb,
@@ -610,4 +611,5 @@
         open={getApplySaveDialogOpen()}
         onclose={() => setApplySaveDialogOpen(false)}
     />
+    <ThemePreviewOffer />
 </div>
