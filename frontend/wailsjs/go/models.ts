@@ -661,6 +661,7 @@ export namespace kaizian {
 	    stateDir: string;
 	    currentTheme: string;
 	    overrideApps: string[];
+	    themePreview: boolean;
 	
 	    static createFrom(source: any = {}) {
 	        return new Capabilities(source);
@@ -674,6 +675,7 @@ export namespace kaizian {
 	        this.stateDir = source["stateDir"];
 	        this.currentTheme = source["currentTheme"];
 	        this.overrideApps = source["overrideApps"];
+	        this.themePreview = source["themePreview"];
 	    }
 	}
 	export class Theme {

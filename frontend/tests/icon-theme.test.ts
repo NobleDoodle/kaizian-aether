@@ -14,6 +14,7 @@ import {
     ListInstalledIconThemes,
     RefreshInstalledIconThemes,
     LoadKaizianThemes,
+    MakeKaizianThemePreview,
 } from '../wailsjs/go/main/App';
 import {render, settle} from './setup';
 
@@ -24,6 +25,9 @@ vi.mock('../wailsjs/go/main/App', () => ({
     RefreshInstalledIconThemes: vi.fn(),
     GetIconThemePreview: vi.fn().mockResolvedValue({samples: []}),
     LoadKaizianThemes: vi.fn().mockResolvedValue([]),
+    MakeKaizianThemePreview: vi.fn(),
+    GetThumbnail: vi.fn().mockResolvedValue(''),
+    ReadImageAsDataURL: vi.fn().mockResolvedValue(''),
 }));
 const runtimeEvents = vi.hoisted(
     () => new Map<string, (...data: unknown[]) => void>()
@@ -37,7 +41,10 @@ vi.mock('../wailsjs/runtime/runtime', async importOriginal => ({
 }));
 vi.mock('../src/lib/stores/kaizian.svelte', () => ({
     getKaizianAvailable: () => true,
-    getKaizianCapabilities: () => ({overrideApps: ['kitty']}),
+    getKaizianCapabilities: () => ({
+        overrideApps: ['kitty'],
+        themePreview: true,
+    }),
     initKaizianCapabilities: vi.fn().mockResolvedValue(undefined),
     refreshKaizianCapabilities: vi.fn().mockResolvedValue(undefined),
 }));
@@ -246,4 +253,33 @@ test('a failed catalog refresh preserves the explicit selection', async () => {
         mode: 'explicit',
         id: 'Missing-Icons',
     });
+});
+
+test('a user theme can have its preview retaken by Kaizian', async () => {
+    const native = (name: string, isUserTheme: boolean) => ({
+        name,
+        colors: [...DEFAULT_PALETTE],
+        wallpapers: [],
+        isUserTheme,
+    });
+    vi.mocked(LoadKaizianThemes).mockResolvedValue([
+        native('gruvbox', false),
+        native('rohan', true),
+    ]);
+    vi.mocked(MakeKaizianThemePreview)
+        .mockReset()
+        .mockResolvedValue('/home/u/.config/kaizian/themes/rohan/preview.png');
+    const {target} = render(KaizianThemes, {});
+    await settle();
+    const buttons = () =>
+        [...target.querySelectorAll<HTMLButtonElement>('button')].filter(
+            button => button.textContent?.trim() === 'Remake preview'
+        );
+    // Built-in themes keep the pictures Kaizian ships.
+    expect(buttons()).toHaveLength(1);
+    buttons()[0].click();
+    await settle();
+    expect(MakeKaizianThemePreview).toHaveBeenCalledWith('rohan');
+    expect(buttons()).toHaveLength(1);
+    expect(buttons()[0].disabled).toBe(false);
 });

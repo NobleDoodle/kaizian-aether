@@ -210,6 +210,10 @@ export function LoadKaizianThemes() {
   return window['go']['main']['App']['LoadKaizianThemes']();
 }
 
+export function MakeKaizianThemePreview(arg1) {
+  return window['go']['main']['App']['MakeKaizianThemePreview'](arg1);
+}
+
 export function OpenExternalImportInEditor(arg1) {
   return window['go']['main']['App']['OpenExternalImportInEditor'](arg1);
 }

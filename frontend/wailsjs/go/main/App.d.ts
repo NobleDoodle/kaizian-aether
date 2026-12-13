@@ -115,6 +115,8 @@ export function LoadBlueprint(arg1:string):Promise<void>;
 
 export function LoadKaizianThemes():Promise<Array<kaizian.Theme>>;
 
+export function MakeKaizianThemePreview(arg1:string):Promise<string>;
+
 export function OpenExternalImportInEditor(arg1:string):Promise<void>;
 
 export function OpenFileDialog():Promise<string>;

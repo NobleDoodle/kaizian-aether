@@ -13,6 +13,7 @@
     } from '$lib/stores/theme.svelte';
     import {setActiveTab, showToast} from '$lib/stores/ui.svelte';
     import {
+        forgetCachedImage,
         getCachedThumbnail,
         loadThumbnail,
     } from '$lib/stores/imagecache.svelte';
@@ -33,6 +34,7 @@
     let themes = $state<Theme[]>([]);
     let isLoading = $state(true);
     let applyingName = $state('');
+    let previewingName = $state('');
     let capabilities = $derived(getKaizianCapabilities());
 
     onMount(() => {
@@ -84,6 +86,34 @@
         if (loadThemeIntoState(theme)) {
             setActiveTab('editor');
             showToast(`Loaded theme: ${theme.name}`);
+        }
+    }
+
+    // Retakes the picture the way Kaizian's own previews are made: Kaizian
+    // photographs a desktop in the theme out of sight (no AI involved).
+    async function handleMakePreview(theme: Theme) {
+        if (previewingName || !theme.isUserTheme) return;
+        previewingName = theme.name;
+        showToast(`Taking the preview of ${theme.name}; this takes about three minutes`);
+        try {
+            const {MakeKaizianThemePreview} = await import(
+                '../../../../wailsjs/go/main/App'
+            );
+            const picture = await MakeKaizianThemePreview(theme.name);
+            forgetCachedImage(picture);
+            if (theme.preview) forgetCachedImage(theme.preview);
+            await loadThemes(true);
+            showToast(`New preview for ${theme.name}`);
+        } catch (error: unknown) {
+            const message =
+                typeof error === 'string'
+                    ? error
+                    : error instanceof Error
+                      ? error.message
+                      : 'Failed to take the preview';
+            showToast(message);
+        } finally {
+            previewingName = '';
         }
     }
 
@@ -176,7 +206,7 @@
                         class="bg-bg-secondary border-border hover:border-border-focus flex flex-col border transition-colors"
                     >
                         <div
-                            class="bg-bg-primary flex aspect-video overflow-hidden"
+                            class="bg-bg-primary relative flex aspect-video overflow-hidden"
                         >
                             {#if preview && getCachedThumbnail(preview)}
                                 <img
@@ -191,6 +221,18 @@
                                         style:background-color={c}
                                     ></span>
                                 {/each}
+                            {/if}
+                            {#if capabilities.themePreview && theme.isUserTheme}
+                                <button
+                                    type="button"
+                                    class="bg-bg-primary/85 border-border text-fg-secondary hover:text-fg-primary hover:bg-bg-hover disabled:text-fg-dimmed absolute right-2 top-2 h-6 border px-2 text-[11px] font-medium transition-colors disabled:cursor-default"
+                                    onclick={() => handleMakePreview(theme)}
+                                    disabled={!!previewingName}
+                                    title="Photograph a desktop in this theme, like every Kaizian preview (about three minutes)"
+                                    >{previewingName === theme.name
+                                        ? 'Taking preview...'
+                                        : 'Remake preview'}</button
+                                >
                             {/if}
                         </div>
 

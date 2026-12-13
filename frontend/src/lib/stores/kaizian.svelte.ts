@@ -5,6 +5,7 @@ export interface KaizianCapabilities {
     stateDir: string;
     currentTheme: string;
     overrideApps: string[];
+    themePreview: boolean;
 }
 
 const EMPTY_CAPABILITIES: KaizianCapabilities = {
@@ -14,6 +15,7 @@ const EMPTY_CAPABILITIES: KaizianCapabilities = {
     stateDir: '',
     currentTheme: '',
     overrideApps: [],
+    themePreview: false,
 };
 
 let capabilities = $state<KaizianCapabilities>({...EMPTY_CAPABILITIES});

@@ -1018,6 +1018,12 @@ func (a *App) ApplyKaizianThemeByName(name string) error {
 	return kaizian.ActivateTheme(name, "")
 }
 
+// MakeKaizianThemePreview retakes a user theme's preview.png with Kaizian's
+// own `kaizian theme preview` (a photo of the theme's desktop, out of sight).
+func (a *App) MakeKaizianThemePreview(name string) (string, error) {
+	return kaizian.MakePreview(name)
+}
+
 // IsKaizianInstalled returns true if the current system has Kaizian.
 func (a *App) IsKaizianInstalled() bool {
 	return kaizian.IsInstalled()

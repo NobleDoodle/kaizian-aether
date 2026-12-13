@@ -2,6 +2,7 @@ package platform
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -19,7 +20,12 @@ func RunSync(name string, args ...string) (string, error) {
 // RunSyncEnv executes a command with additional environment values and returns
 // its combined output. Values in extraEnv replace inherited values.
 func RunSyncEnv(extraEnv map[string]string, name string, args ...string) (string, error) {
-	cmd := exec.Command(name, args...)
+	return RunSyncContext(context.Background(), extraEnv, name, args...)
+}
+
+// RunSyncContext is RunSyncEnv with a context that stops the command.
+func RunSyncContext(ctx context.Context, extraEnv map[string]string, name string, args ...string) (string, error) {
+	cmd := exec.CommandContext(ctx, name, args...)
 	cmd.Env = mergeEnv(filteredEnv(), extraEnv)
 
 	var output bytes.Buffer

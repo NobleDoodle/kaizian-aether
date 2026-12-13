@@ -33,6 +33,15 @@ export function setCachedImage(key: string, dataUrl: string): void {
     pending = p;
 }
 
+// Drop an image whose file was rewritten in place (a retaken theme preview),
+// so the next load reads it again.
+export function forgetCachedImage(path: string): void {
+    const next = {...cache};
+    delete next[path];
+    delete next['thumb:' + path];
+    cache = next;
+}
+
 // --- Loaders ---
 
 // Load full-res image (for editor hero / preview)

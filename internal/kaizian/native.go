@@ -23,6 +23,8 @@ type Capabilities struct {
 	StateDir     string   `json:"stateDir"`
 	CurrentTheme string   `json:"currentTheme"`
 	OverrideApps []string `json:"overrideApps"`
+	// ThemePreview: `kaizian theme preview` can photograph a theme's desktop.
+	ThemePreview bool `json:"themePreview"`
 }
 
 var themeOverrideApps = []string{
@@ -68,6 +70,7 @@ func DetectCapabilities() Capabilities {
 	if !capabilities.Available {
 		return capabilities
 	}
+	capabilities.ThemePreview = CanMakePreview()
 	if output, err := platform.RunSync("kaizian", "version"); err == nil {
 		capabilities.Version = strings.TrimSpace(output)
 	}
