@@ -46,11 +46,29 @@ func MakePreview(name string) (string, error) {
 		return "", fmt.Errorf("the preview of %q took longer than %s", name, previewTimeout)
 	}
 	if err != nil {
-		return "", fmt.Errorf("take the preview of %q: %w", name, err)
+		return "", fmt.Errorf("no preview of %q: %s", name, previewReason(output, err))
 	}
 	picture := filepath.Join(dir, "preview.png")
 	if _, statErr := os.Stat(picture); statErr != nil {
 		return "", fmt.Errorf("the preview of %q was not written: %s", name, strings.TrimSpace(output))
 	}
 	return picture, nil
+}
+
+// previewReason picks what Kaizian says went wrong out of the command's
+// output: its own and its session's lines, not what the tools under it said.
+func previewReason(output string, err error) string {
+	var reasons []string
+	for _, line := range strings.Split(output, "\n") {
+		line = strings.TrimSpace(line)
+		for _, prefix := range []string{"kaizian-theme-preview: ", "session.sh: "} {
+			if strings.HasPrefix(line, prefix) {
+				reasons = append(reasons, strings.TrimPrefix(line, prefix))
+			}
+		}
+	}
+	if len(reasons) == 0 {
+		return err.Error()
+	}
+	return strings.Join(reasons, "; ")
 }

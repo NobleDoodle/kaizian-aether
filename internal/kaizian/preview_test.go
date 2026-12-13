@@ -14,7 +14,7 @@ func fakePreviewCommand(t *testing.T, fail bool) {
 	script := filepath.Join(t.TempDir(), "kaizian-theme-preview")
 	body := "#!/bin/sh\nprintf png > \"$HOME/.config/kaizian/themes/$1/preview.png\"\n"
 	if fail {
-		body = "#!/bin/sh\necho 'kaizian-theme-preview: another picture is being taken' >&2\nexit 1\n"
+		body = "#!/bin/sh\necho 'cp: cannot open /etc/skel/x for reading: Permission denied' >&2\necho 'kaizian-theme-preview: another picture is being taken' >&2\nexit 1\n"
 	}
 	if err := os.WriteFile(script, []byte(body), 0o755); err != nil {
 		t.Fatal(err)
@@ -62,7 +62,7 @@ func TestMakePreviewReportsKaizianError(t *testing.T) {
 	}
 	fakePreviewCommand(t, true)
 	_, err := MakePreview("rohan")
-	if err == nil || !strings.Contains(err.Error(), "another picture is being taken") {
+	if err == nil || !strings.Contains(err.Error(), "another picture is being taken") || strings.Contains(err.Error(), "cp:") {
 		t.Fatalf("err = %v", err)
 	}
 }
