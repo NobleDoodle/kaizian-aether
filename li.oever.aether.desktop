@@ -1,11 +1,12 @@
 [Desktop Entry]
-Name=Aether
+Name=Theme Maker
+GenericName=Theme Designer
 Comment=Kaizian theming application
 Exec=aether
 Icon=aether
 Terminal=false
 Type=Application
 Categories=GTK;Settings;DesktopSettings;Utility;
-Keywords=theme;color;hyprland;waybar;customization;desktop;palette;kaizian;
+Keywords=theme;color;hyprland;waybar;customization;desktop;palette;kaizian;aether;
 StartupNotify=true
 X-GNOME-UsesNotifications=true

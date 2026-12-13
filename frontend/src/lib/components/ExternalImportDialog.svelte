@@ -210,13 +210,13 @@
 
             <p class="text-fg-dimmed text-[12px] leading-relaxed">
                 {#if isEdit}
-                    Aether will load these colors and wallpaper into the editor.
+                    Theme Maker will load these colors and wallpaper into the editor.
                     Nothing is applied until you click Apply.
                 {:else if isKaizianInstall}
-                    Aether will create and activate this named Kaizian theme. An
+                    Theme Maker will create and activate this named Kaizian theme. An
                     existing theme with the same name will not be overwritten.
                 {:else}
-                    Aether will replace your palette and background. Only apply
+                    Theme Maker will replace your palette and background. Only apply
                     from sources you trust.
                 {/if}
             </p>

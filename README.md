@@ -1,16 +1,16 @@
 
 
 <p align="center">
-  <img src="icon.png" alt="Aether Icon" width="256" height="256">
+  <img src="icon.png" alt="Theme Maker icon" width="256" height="256">
 </p>
 
 https://github.com/user-attachments/assets/58bb3de6-d425-4f8e-a01c-79da7a26a9f0
 
-# Aether
+# Theme Maker (based on Aether)
 
 A visual theming application for [Kaizian](https://github.com/NobleDoodle/kaizian). Extract colors from wallpapers and apply cohesive themes across your entire desktop.
 
-Kaizian's fork of [Aether](https://github.com/omacom/aether) by Bjarne Øverli (MIT): it themes Kaizian (its theme folders, `kaizian-theme-set`, `kaizian-shell`) and updates with Kaizian's packages. [Kaizian](https://github.com/NobleDoodle/kaizian) builds it from source as the `kaizian-aether` package.
+Kaizian's fork of [Aether](https://github.com/omacom/aether) by Bjarne Øverli (MIT): it themes Kaizian (its theme folders, `kaizian-theme-set`, `kaizian-shell`) and updates with Kaizian's packages. [Kaizian](https://github.com/NobleDoodle/kaizian) builds it from source as the `kaizian-aether` package and shows it as **Theme Maker**, with Kaizian's mark; the command, package, desktop file and icon keep the name `aether`.
 
 > **Not using Kaizian?** Aether works standalone on any Linux desktop. See the [Standalone Guide](docs/standalone.md) for setup.
 

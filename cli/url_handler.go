@@ -145,7 +145,7 @@ func runHandleURL(args []string, templatesFS embed.FS) int {
 			fmt.Fprintf(os.Stderr, "Warning: GUI rejected pending import: %s\n", resp.Error)
 			return 1
 		}
-		fmt.Println("Sent to running Aether.")
+		fmt.Println("Sent to the running Theme Maker.")
 		return 0
 	}
 
@@ -158,11 +158,11 @@ func runHandleURL(args []string, templatesFS embed.FS) int {
 	cmd.Stdout = nil
 	cmd.Stderr = nil
 	if err := cmd.Start(); err != nil {
-		fmt.Fprintf(os.Stderr, "Error: launching Aether: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error: launching Theme Maker: %v\n", err)
 		return 1
 	}
 	_ = cmd.Process.Release()
-	fmt.Println("Launching Aether.")
+	fmt.Println("Launching Theme Maker.")
 	return 0
 }
 

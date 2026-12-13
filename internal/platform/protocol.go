@@ -56,7 +56,7 @@ func ensureURLHandlerDesktopEntry() error {
 		return fmt.Errorf("create applications directory: %w", err)
 	}
 	entry := fmt.Sprintf(`[Desktop Entry]
-Name=Aether URL Handler
+Name=Theme Maker URL Handler
 Comment=Apply themes, colors, and wallpapers from aether:// web links
 Exec=%s --handle-url %%u
 Icon=aether

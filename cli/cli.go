@@ -120,7 +120,7 @@ func Run(args []string, templatesFS embed.FS) int {
 }
 
 func printUsage() {
-	fmt.Println(`Aether - Desktop Theme Generator
+	fmt.Println(`Theme Maker (aether) - Desktop Theme Generator, based on Aether
 
 Usage:
   aether                                    Launch GUI
@@ -206,7 +206,7 @@ Favorites:
   aether --toggle-favorite <path>           Add/remove favorite
   aether --is-favorite <path>               Check if favorited
 
-Remote control (requires running Aether GUI):
+Remote control (requires a running Theme Maker window):
   aether status                             Show editor state
   aether extract <wallpaper>                Load wallpaper into editor
   aether set-color <index> <hex>            Change palette color

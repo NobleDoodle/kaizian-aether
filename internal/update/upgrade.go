@@ -20,7 +20,7 @@ func Upgrade(ctx context.Context, release Release, stdout, stderr io.Writer) err
 		return err
 	}
 	if !release.UpdateAvailable {
-		fmt.Fprintf(stdout, "Aether %s is already up to date.\n", release.CurrentVersion)
+		fmt.Fprintf(stdout, "Theme Maker %s is already up to date.\n", release.CurrentVersion)
 		return nil
 	}
 	if runtime.GOOS != "linux" {

@@ -217,7 +217,7 @@
                                         {@render tag('Overlay')}
                                     {/if}
                                     {#if theme.isAetherGenerated}
-                                        {@render tag('Aether')}
+                                        {@render tag('Theme Maker')}
                                     {/if}
                                 </div>
                                 <button

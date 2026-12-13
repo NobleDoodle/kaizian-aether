@@ -18,11 +18,11 @@
     let release = $state<ReleaseStatus | null>(null);
     let title = $derived(
         status === 'checking'
-            ? 'Checking for Aether updates'
+            ? 'Checking for Theme Maker updates'
             : status === 'available'
-              ? `Aether ${release?.latestVersion} is available. Click to upgrade`
+              ? `Theme Maker ${release?.latestVersion} is available. Click to upgrade`
               : status === 'current'
-                ? `Aether ${release?.currentVersion} is up to date. Click to check again`
+                ? `Theme Maker ${release?.currentVersion} is up to date. Click to check again`
                 : 'Could not check for updates. Click to try again'
     );
     let signalClass = $derived(
@@ -66,7 +66,7 @@
             );
             await StartUpgrade();
             showToast(
-                'Upgrade opened in a terminal. Restart Aether when it completes.',
+                'Upgrade opened in a terminal. Restart Theme Maker when it completes.',
                 6000
             );
         } catch {

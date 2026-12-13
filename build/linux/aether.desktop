@@ -1,8 +1,9 @@
 [Desktop Entry]
-Name=Aether
+Name=Theme Maker
+GenericName=Theme Designer
 Comment=Desktop theming application
 Exec=aether
 Icon=aether
 Type=Application
 Categories=Utility;Settings;
-Keywords=theme;wallpaper;colors;
+Keywords=theme;wallpaper;colors;aether;

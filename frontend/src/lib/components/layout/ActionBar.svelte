@@ -508,7 +508,7 @@
                     Targets
                 </button>
             {/if}
-            <span title="Aether version">v{__APP_VERSION__}</span>
+            <span title="Theme Maker version">v{__APP_VERSION__}</span>
         </div>
 
         <div class="relative">

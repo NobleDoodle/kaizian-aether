@@ -102,7 +102,7 @@ func runGenerate(args []string, templatesFS embed.FS) int {
 	}
 	if !theme.IsImageFile(wallpaperPath) {
 		fmt.Fprintf(os.Stderr, "Error: Unsupported wallpaper file: %s\n", wallpaperPath)
-		fmt.Fprintln(os.Stderr, "Aether can extract colors from image files only")
+		fmt.Fprintln(os.Stderr, "Theme Maker can extract colors from image files only")
 		return 1
 	}
 

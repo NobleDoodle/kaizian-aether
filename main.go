@@ -45,7 +45,7 @@ func main() {
 	}
 
 	if ipc.IsRunning() {
-		fmt.Fprintln(os.Stderr, "Aether is already running. Use IPC commands to control it.")
+		fmt.Fprintln(os.Stderr, "Theme Maker is already running. Use IPC commands to control it.")
 		os.Exit(1)
 	}
 
@@ -73,7 +73,7 @@ func main() {
 	app.focusTab = focusTab
 
 	err := wails.Run(&options.App{
-		Title:       "Aether",
+		Title:       "Theme Maker",
 		Width:       900,
 		Height:      700,
 		StartHidden: true,
@@ -102,7 +102,7 @@ func main() {
 			WebviewIsTransparent: true,
 			WindowIsTranslucent:  false,
 			About: &wailsmac.AboutInfo{
-				Title:   "Aether",
+				Title:   "Theme Maker",
 				Message: "Desktop Theming Application",
 			},
 		},

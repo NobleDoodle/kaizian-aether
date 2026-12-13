@@ -28,15 +28,15 @@ func runUpgrade(args []string) int {
 		return 1
 	}
 	if !release.UpdateAvailable {
-		fmt.Printf("Aether %s is already up to date.\n", release.CurrentVersion)
+		fmt.Printf("Theme Maker %s is already up to date.\n", release.CurrentVersion)
 		return 0
 	}
 
-	fmt.Printf("Upgrading Aether %s to %s...\n", release.CurrentVersion, release.LatestVersion)
+	fmt.Printf("Upgrading Theme Maker %s to %s...\n", release.CurrentVersion, release.LatestVersion)
 	if err := update.Upgrade(context.Background(), release, os.Stdout, os.Stderr); err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 		return 1
 	}
-	fmt.Printf("Aether %s installed. Restart Aether to use the new version.\n", release.LatestVersion)
+	fmt.Printf("Theme Maker %s installed. Restart Theme Maker to use the new version.\n", release.LatestVersion)
 	return 0
 }
